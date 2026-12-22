@@ -154,6 +154,9 @@
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--surface-2); border: 1px solid var(--gold); color: var(--text); font-size: 13px; padding: 10px 18px; border-radius: 99px; z-index: 90; opacity: 0; pointer-events: none; transition: all 0.25s; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    .badge-inline { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 99px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--bg-deep); color: var(--gold-light); border: 1px solid var(--border-strong); vertical-align: middle; }
+    .badge-inline.badge-stock { background: rgba(126, 200, 155, 0.16); color: var(--ok); border-color: rgba(126, 200, 155, 0.45); }
+    .badge-inline.badge-soldout { background: rgba(217, 122, 108, 0.2); color: #F2A599; border-color: rgba(217, 122, 108, 0.55); }
     .badge-soldout { background: rgba(217, 122, 108, 0.2); color: #F2A599; border-color: rgba(217, 122, 108, 0.55); }
     .product-media { padding: 10px; }
     .product-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; image-rendering: auto; border-radius: 6px; }
@@ -300,7 +303,35 @@
           <button data-gender="el" onclick="setPriceGender('el')">Él</button>
           <button data-gender="ella" onclick="setPriceGender('ella')">Ella</button>
         </div>
-        <input id="priceSearch" type="text" placeholder="Filtrar por nombre o marca..." oninput="renderPriceList()" style="max-width:260px;" />
+        <select id="priceBrand" onchange="renderPriceList()" style="width:auto; min-width:170px; padding:9px 12px; font-size:12px;">
+          <option value="todas">Todas las marcas</option>
+          <option value="Afnan">Afnan</option>
+          <option value="Al Haramain">Al Haramain</option>
+          <option value="Antonio Banderas">Antonio Banderas</option>
+          <option value="Armaf">Armaf</option>
+          <option value="Azzaro">Azzaro</option>
+          <option value="Bharara">Bharara</option>
+          <option value="Cacharel">Cacharel</option>
+          <option value="Calvin Klein">Calvin Klein</option>
+          <option value="Carolina Herrera">Carolina Herrera</option>
+          <option value="Chanel">Chanel</option>
+          <option value="Dior">Dior</option>
+          <option value="Dolce & Gabbana">Dolce & Gabbana</option>
+          <option value="Giorgio Armani">Giorgio Armani</option>
+          <option value="Hamidi">Hamidi</option>
+          <option value="Hugo Boss">Hugo Boss</option>
+          <option value="Jean Paul Gaultier">Jean Paul Gaultier</option>
+          <option value="Lancôme">Lancôme</option>
+          <option value="Rabanne">Rabanne</option>
+          <option value="Ralph Lauren">Ralph Lauren</option>
+          <option value="Rayhaan">Rayhaan</option>
+          <option value="Riiffs">Riiffs</option>
+          <option value="Risala Elite">Risala Elite</option>
+          <option value="Valentino">Valentino</option>
+          <option value="Versace">Versace</option>
+          <option value="Yves Saint Laurent">Yves Saint Laurent</option>
+        </select>
+        <input id="priceSearch" type="text" placeholder="Filtrar por nombre o marca..." oninput="renderPriceList()" style="max-width:240px;" />
         <select id="priceSort" onchange="renderPriceList()" style="width:auto; min-width:130px; padding:9px 12px; font-size:12px;">
           <option value="az">A–Z</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option>
         </select>
@@ -451,17 +482,28 @@
     function setPriceGender(g) { state.priceGender = g; document.querySelectorAll('#priceGenderSeg button').forEach(b => b.classList.toggle('active', b.dataset.gender === g)); renderPriceList(); }
     function renderPriceList() {
       const q = (document.getElementById('priceSearch').value || '').toLowerCase();
+      const brand = (document.getElementById('priceBrand') && document.getElementById('priceBrand').value) || 'todas';
       const sort = document.getElementById('priceSort').value;
-      let list = PRODUCTS.filter(p => (state.priceCat === 'TODO' || p.category === state.priceCat) && (state.priceGender === 'todos' || p.gender === state.priceGender || p.gender === 'unisex') && (!q || `${p.name} ${p.brand}`.toLowerCase().includes(q)));
+      let list = PRODUCTS.filter(p => (state.priceCat === 'TODO' || p.category === state.priceCat) && (state.priceGender === 'todos' || p.gender === state.priceGender || p.gender === 'unisex') && (brand === 'todas' || p.brand === brand) && (!q || `${p.name} ${p.brand}`.toLowerCase().includes(q)));
       if (sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
       if (sort === 'price-asc') list.sort((a, b) => (a.price || 999999) - (b.price || 999999));
       if (sort === 'price-desc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
-      document.getElementById('priceListContainer').innerHTML = list.map(p => `<div class="price-row"><div class="price-thumb">${mediaHTML(p, 34)}</div><div><div class="pr-brand">${p.brand} · ${p.gender === 'ella' ? 'Ella' : (p.gender === 'el' ? 'Él' : 'Unisex')}</div><div class="pr-name" onclick="openProduct('${p.id}')">${p.name}</div><div class="pr-sub">${p.category} · <strong>${p.family}</strong> · ${p.status === 'Disponible' ? 'En stock' : 'A pedido'}</div><div class="pr-sub">Perfil: ${p.profile}</div><div class="pr-price">${fmt(p.price)}</div></div><div>${p.price ? `<button class="btn-plus" onclick="addToCart('${p.id}')">+</button>` : `<button class="btn btn-outline btn-sm" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar</button>`}</div></div>`).join('');
+      document.getElementById('priceListContainer').innerHTML = list.map(p => {
+        const st = statusMeta(p.status);
+        const actionBtn = st.soldOut
+          ? `<button class="btn btn-ghost btn-sm" onclick="openWhatsAppText('Hola, quisiera saber cuándo vuelve ${p.name}')">Avisame</button>`
+          : (p.price ? `<button class="btn-plus" onclick="addToCart('${p.id}')" title="Agregar al carrito">+</button>` : `<button class="btn btn-outline btn-sm" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar</button>`);
+        return `<div class="price-row"><div class="price-thumb">${mediaHTML(p, 38)}</div><div><div class="pr-brand">${p.brand} · ${p.gender === 'ella' ? 'Ella' : (p.gender === 'el' ? 'Él' : 'Unisex')} <span class="badge-inline ${st.cls}">${st.label}</span></div><div class="pr-name" onclick="openProduct('${p.id}')">${p.name}</div><div class="pr-sub">${p.category} · <strong>${p.family}</strong></div><div class="pr-sub">Perfil: ${p.profile}</div><div class="pr-price">${fmt(p.price)}</div></div><div>${actionBtn}</div></div>`;
+      }).join('');
     }
     function openProduct(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      document.getElementById('detailContent').innerHTML = `<div class="detail-grid"><div class="detail-visual"><span class="badge ${p.status === 'Disponible' ? 'badge-stock' : ''}">${p.status === 'Disponible' ? 'En stock' : 'A pedido'}</span>${mediaHTML(p, 180)}</div><div class="detail-info">
+      const st = statusMeta(p.status);
+      const detailBtn = st.soldOut
+        ? `<button class="btn btn-ghost" onclick="openWhatsAppText('Hola, quisiera saber cuándo vuelve ${p.name}')">Avisame cuando vuelva</button>`
+        : (p.price ? `<button class="btn btn-primary" onclick="addToCart('${p.id}')">Agregar al carrito</button>` : `<button class="btn btn-outline" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar por WhatsApp</button>`);
+      document.getElementById('detailContent').innerHTML = `<div class="detail-grid"><div class="detail-visual"><span class="badge ${st.cls}">${st.label}</span>${mediaHTML(p, 180)}</div><div class="detail-info">
         <span class="eyebrow">${p.brand} · ${p.category} · ${p.family}</span>
         <h1>${p.name}</h1>
         <p style="color:var(--text-muted);">${p.desc}</p>
@@ -471,12 +513,12 @@
           <div class="pyramid-row"><span class="pyramid-label">Corazón</span><span>${p.heartNotes}</span></div>
           <div class="pyramid-row"><span class="pyramid-label">Fondo</span><span>${p.baseNotes}</span></div>
         </div>
-        <div class="detail-price">${fmt(p.price)}</div>${p.price ? `<button class="btn btn-primary" onclick="addToCart('${p.id}')">Agregar al carrito</button>` : `<button class="btn btn-outline" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar por WhatsApp</button>`}</div></div>`;
+        <div class="detail-price">${fmt(p.price)}</div>${detailBtn}</div></div>`;
       navigate('detail');
     }
     function saveCart() { localStorage.setItem('em_cart', JSON.stringify(state.cart)); updateCartBadge(); }
     function updateCartBadge() { const n = state.cart.reduce((s, i) => s + i.qty, 0); const b = document.getElementById('cartBadge'); b.textContent = n; b.classList.toggle('hidden', n === 0); }
-    function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p || !p.price) return; const ex = state.cart.find(i => i.id === id); if (ex) ex.qty++; else state.cart.push({ id, qty: 1 }); saveCart(); showToast('Agregado al carrito'); renderCart(); }
+    function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p || !p.price || statusMeta(p.status).soldOut) { showToast('Producto agotado'); return; } const ex = state.cart.find(i => i.id === id); if (ex) ex.qty++; else state.cart.push({ id, qty: 1 }); saveCart(); showToast('Agregado al carrito'); renderCart(); }
     function changeQty(id, d) { const it = state.cart.find(i => i.id === id); if (!it) return; it.qty += d; if (it.qty <= 0) state.cart = state.cart.filter(i => i.id !== id); saveCart(); renderCart(); if (state.view === 'checkout') renderCheckoutSummary(); }
     function renderCart() {
       const items = state.cart.map(ci => ({ ...PRODUCTS.find(p => p.id === ci.id), qty: ci.qty })).filter(x => x && x.price);
