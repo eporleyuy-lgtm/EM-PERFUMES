@@ -302,6 +302,7 @@
           <button class="active" data-gender="todos" onclick="setPriceGender('todos')">Todos</button>
           <button data-gender="el" onclick="setPriceGender('el')">Él</button>
           <button data-gender="ella" onclick="setPriceGender('ella')">Ella</button>
+          <button data-gender="unisex" onclick="setPriceGender('unisex')">Unisex</button>
         </div>
         <select id="priceBrand" onchange="renderPriceList()" style="width:auto; min-width:170px; padding:9px 12px; font-size:12px;">
           <option value="todas">Todas las marcas</option>
@@ -484,7 +485,7 @@
       const q = (document.getElementById('priceSearch').value || '').toLowerCase();
       const brand = (document.getElementById('priceBrand') && document.getElementById('priceBrand').value) || 'todas';
       const sort = document.getElementById('priceSort').value;
-      let list = PRODUCTS.filter(p => (state.priceCat === 'TODO' || p.category === state.priceCat) && (state.priceGender === 'todos' || p.gender === state.priceGender || p.gender === 'unisex') && (brand === 'todas' || p.brand === brand) && (!q || `${p.name} ${p.brand}`.toLowerCase().includes(q)));
+      let list = PRODUCTS.filter(p => (state.priceCat === 'TODO' || p.category === state.priceCat) && (state.priceGender === 'todos' || (state.priceGender === 'unisex' ? p.gender === 'unisex' : (p.gender === state.priceGender || p.gender === 'unisex'))) && (brand === 'todas' || p.brand === brand) && (!q || `${p.name} ${p.brand}`.toLowerCase().includes(q)));
       if (sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
       if (sort === 'price-asc') list.sort((a, b) => (a.price || 999999) - (b.price || 999999));
       if (sort === 'price-desc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
