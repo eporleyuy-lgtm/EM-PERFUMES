@@ -28,7 +28,7 @@
     .site-header { position: sticky; top: 0; z-index: 40; background: rgba(13, 32, 24, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
     .header-inner { max-width: 1080px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-mark { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold); background: rgba(212, 175, 55, 0.08); display: grid; place-items: center; color: var(--gold-light); font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; flex-shrink: 0; }
+    .brand-mark { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--gold); background: rgba(212, 175, 55, 0.12); display: grid; place-items: center; color: var(--gold-light); font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 700; flex-shrink: 0; }
     .brand-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3.2vw, 32px); font-weight: 700; letter-spacing: 0.1em; display: block; line-height: 1; color: var(--text); }
     .brand-sub { font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); display: block; margin-top: 3px; font-weight: 600; }
     .header-actions { display: flex; align-items: center; gap: 8px; }
@@ -38,6 +38,7 @@
     .quick-bar { max-width: 1080px; margin: 0 auto; padding: 0 16px 12px; display: flex; gap: 8px; align-items: center; }
     .quick-search-wrap { position: relative; flex: 1; }
     .quick-search-wrap input { padding-top: 9px; padding-bottom: 9px; border-radius: 999px; font-size: 14px; background: var(--surface); }
+    .btn-prices { background: var(--gold); color: var(--dark-ink); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 15px; border-radius: 999px; white-space: nowrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
     .btn-primary { background: var(--gold); color: var(--dark-ink); }
     .btn-outline { background: transparent; color: var(--gold-light); border: 1px solid var(--border-strong); }
@@ -72,10 +73,11 @@
     .how-step span { font-size: 13.5px; color: var(--text-muted); }
     .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
     .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-    .product-media { position: relative; background: radial-gradient(circle at 50% 45%, #1E4938 0%, var(--bg-deep) 100%); height: 165px; display: grid; place-items: center; cursor: pointer; overflow: hidden; padding: 10px; }
-    .product-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+    .product-media { position: relative; background: radial-gradient(circle at 50% 45%, #1E4938 0%, var(--bg-deep) 100%); height: 165px; display: grid; place-items: center; cursor: pointer; overflow: hidden; }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; }
     .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; background: #2D2614; color: #F2D675; border: 1px solid #D4AF37; white-space: nowrap; }
     .badge-stock { background: #144D31; color: #DDFCE9; border: 1px solid #5AD18B; }
+    .badge-soldout { background: #5E1D1B; color: #FFE1DF; border: 1px solid #E87D74; }
     .p-price-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .detail-price-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
     .product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 4px; }
@@ -105,18 +107,17 @@
     .segmented button:last-child { border-right: none; }
     .segmented button.active { background: var(--gold); color: var(--dark-ink); }
     .price-list-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .price-row { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    .price-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--border); }
     .price-row:last-child { border-bottom: none; }
-    .price-thumb { width: 58px; height: 58px; border-radius: var(--radius-sm); background: var(--bg-deep); border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; padding: 4px; }
-    .price-thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .price-thumb { width: 50px; height: 50px; border-radius: var(--radius-sm); background: var(--bg-deep); border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; }
+    .price-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .pr-brand { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
     .pr-name { font-size: 14.5px; font-weight: 600; cursor: pointer; }
     .pr-sub { font-size: 12px; color: var(--text-muted); }
     .pr-price { font-size: 16px; font-weight: 700; color: var(--gold-light); margin-top: 3px; }
     .btn-plus { width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: var(--dark-ink); font-size: 20px; font-weight: 700; display: grid; place-items: center; }
     .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
-    .detail-visual { background: radial-gradient(circle at 50% 45%, #1E4938 0%, var(--bg-deep) 100%); border: 1px solid var(--border); border-radius: 16px; min-height: 340px; max-height: 460px; display: grid; place-items: center; position: relative; overflow: hidden; padding: 24px; }
-    .detail-visual img { max-width: 100%; max-height: 390px; width: auto; height: auto; object-fit: contain; border-radius: 8px; }
+    .detail-visual { background: radial-gradient(circle at 50% 45%, #1E4938 0%, var(--bg-deep) 100%); border: 1px solid var(--border); border-radius: 16px; min-height: 280px; display: grid; place-items: center; position: relative; overflow: hidden; }
     .detail-info h1 { font-size: clamp(30px, 5.5vw, 42px); line-height: 1.05; margin: 6px 0 8px; }
     .detail-price { font-size: 26px; font-weight: 700; color: var(--gold-light); margin: 14px 0; }
     .track-card, .card-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 24px 20px; }
@@ -155,21 +156,43 @@
     .modal p { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--surface-2); border: 1px solid var(--gold); color: var(--text); font-size: 13px; padding: 10px 18px; border-radius: 99px; z-index: 90; opacity: 0; pointer-events: none; transition: all 0.25s; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
     .badge-inline { display: inline-block; margin-left: 6px; padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: #2D2614; color: #F2D675; border: 1px solid #D4AF37; vertical-align: middle; }
     .badge-inline.badge-stock { background: #144D31; color: #DDFCE9; border-color: #5AD18B; }
+    .badge-inline.badge-soldout { background: #5E1D1B; color: #FFE1DF; border-color: #E87D74; }
+    /* badge-soldout defined above with high contrast */
+    .product-media { padding: 10px; }
+    .product-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; image-rendering: auto; border-radius: 6px; }
+    .price-thumb { padding: 4px; width: 58px; height: 58px; }
+    .price-thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .detail-visual { min-height: 340px; max-height: 460px; padding: 24px; }
+    .detail-visual img { max-width: 100%; max-height: 390px; width: auto; height: auto; object-fit: contain; border-radius: 8px; }
     .contact-card { max-width: 600px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 26px 22px; }
     .ig-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-light); font-size: 14px; margin-top: 6px; }
     .ig-link.disabled { opacity: 0.55; pointer-events: none; }
-    .game-card { max-width: 720px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 26px 22px; }
-    .game-progress { height: 4px; background: var(--bg-deep); border-radius: 99px; overflow: hidden; margin: 14px 0 20px; }
-    .game-progress-bar { height: 100%; background: var(--gold); transition: width 0.25s ease; }
-    .game-opts { display: grid; gap: 10px; margin: 14px 0 20px; }
-    .game-opt { padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-deep); text-align: left; font-size: 14.5px; color: var(--text); display: flex; align-items: center; gap: 10px; }
-    .game-opt.active { border-color: var(--gold); background: var(--gold-dim); color: var(--gold-light); font-weight: 600; }
-    .game-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .result-family-box { background: linear-gradient(155deg, var(--surface-2) 0%, var(--bg-deep) 100%); border: 1px solid var(--border-strong); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
-    .result-family-box h2 { font-size: clamp(34px, 6vw, 48px); color: var(--gold-light); line-height: 1.05; margin: 4px 0 8px; }
-    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+
+    .stock-strip-wrap { margin: 0 0 20px; }
+    .stock-strip-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 8px; font-weight: 600; }
+    .stock-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .stock-tile { flex: 0 0 128px; scroll-snap-align: start; background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+    .stock-tile-img { width: 100%; height: 86px; display: grid; place-items: center; overflow: hidden; }
+    .stock-tile-img img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .stock-tile-name { font-size: 11.5px; font-weight: 600; color: var(--text); text-align: center; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    @media (max-width: 600px) {
+      .container { padding: 14px 12px 56px; }
+      .hero { padding: 24px 18px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .product-media { height: 118px; padding: 6px; }
+      .product-body { padding: 10px; gap: 2px; }
+      .p-name { font-size: 17px; }
+      .p-profile { display: none; }
+      .p-price { font-size: 15px; }
+      .badge { font-size: 9px; padding: 3px 7px; }
+      .stock-tile { flex: 0 0 112px; }
+      .stock-tile-img { height: 72px; }
+    }
+
   </style>
 </head>
 <body>
@@ -187,22 +210,23 @@
     </div>
     <div class="quick-bar">
       <div class="quick-search-wrap"><input id="headerSearch" type="text" placeholder="Buscar perfume, marca, familia o nota..." oninput="state.globalQuery=this.value.trim(); if(state.view==='shop') renderShop(); if(state.view==='prices'){ document.getElementById('priceSearch').value=this.value; renderPriceList(); }" onkeydown="if(event.key==='Enter') jumpSearch()" /></div>
+      <button class="btn-prices" onclick="navigate('prices')">Lista de precios</button>
     </div>
   </header>
 
   <main class="container">
     <section id="view-home" class="view active">
       <div class="hero">
-        <div class="hero-brand-lockup">
-          <div class="hero-brand-title">EM Perfumería</div>
-          <div class="hero-brand-loc">Salto · Uruguay</div>
-        </div>
         <span class="eyebrow">Árabes en stock e Importados por encargo</span>
         <h1>Tu próxima <em>firma olfativa</em> está acá.</h1>
-        <p id="heroSubtitle">Catálogo de fragancias originales en Salto. Armás tu pedido sin pagar nada en la web y recién abonás cuando confirmamos disponibilidad y total por WhatsApp.</p>
+        <p>71 fragancias originales en Salto (19 árabes, 28 importados masculinos y 24 femeninos). Armás tu pedido sin pagar nada en la web y recién abonás cuando confirmamos disponibilidad y total por WhatsApp.</p>
+        <div class="stock-strip-wrap">
+          <div class="stock-strip-label">En stock ahora · Deslizá para ver</div>
+          <div id="stockStrip" class="stock-strip"></div>
+        </div>
         <div class="hero-cta">
-          <button class="btn btn-primary" onclick="navigate('shop')">Ver catálogo</button>
-          <button class="btn btn-outline" onclick="startGame()">Elegir tu fragancia</button>
+          <button class="btn btn-primary" onclick="navigate('shop')">Descubre tu fragancia</button>
+          <button class="btn btn-outline" onclick="navigate('prices')">Lista de precios</button>
         </div>
       </div>
 
@@ -222,52 +246,19 @@
           <div class="how-step"><div class="how-num">3</div><div><strong>Recién ahí pagás y coordinamos la entrega.</strong><span>Transferencia bancaria o Mercado Pago (hasta 12 cuotas). Entrega en Salto o agencia al interior.</span></div></div>
         </div>
         <div class="hero-cta">
-          <button class="btn btn-primary" onclick="navigate('prices')">Lista de precios</button>
+          <button class="btn btn-primary" onclick="navigate('prices')">Ver lista de precios</button>
           <button class="link-underline" onclick="navigate('track')">Seguí tu pedido</button>
         </div>
       </div>
 
       <div class="section-block">
-        <div class="section-head"><div><span class="eyebrow">Disponibles hoy</span><h2>Destacados</h2></div><button class="link-underline" id="seeAllBtn" onclick="navigate('shop')">Ver todos</button></div>
+        <div class="section-head"><div><span class="eyebrow">Disponibles hoy</span><h2>Destacados</h2></div><button class="link-underline" onclick="navigate('shop')">Ver todos (71)</button></div>
         <div id="homeFeatured" class="product-grid"></div>
       </div>
     </section>
 
-    <section id="view-game" class="view">
-      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('home')">← Volver al inicio</button>
-      <div class="game-card">
-        <span class="eyebrow">Un minuto</span>
-        <h2 style="font-size:38px; line-height:1.05; margin-bottom:6px;">¿Cuál es tu perfume?</h2>
-        <p style="color:var(--text-muted); font-size:14px;">Un juego rápido de memoria, colores y antojos. Sin tecnicismos: elegí lo que te resuene y descubrí tu familia olfativa.</p>
-        <div class="game-progress"><div id="gameBar" class="game-progress-bar" style="width:14%;"></div></div>
-        <div id="gameStepMeta" class="eyebrow">1 DE 7</div>
-        <h3 id="gameQuestion" style="font-size:28px; margin-bottom:6px;"></h3>
-        <div id="gameOptions" class="game-opts"></div>
-        <div class="game-nav">
-          <button id="gameBackBtn" class="btn btn-ghost" onclick="gamePrev()">← Atrás</button>
-          <button id="gameNextBtn" class="btn btn-primary" onclick="gameNext()">Siguiente →</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-game-result" class="view">
-      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('home')">← Volver al inicio</button>
-      <div class="result-family-box">
-        <span class="eyebrow">Tu familia olfativa</span>
-        <h2 id="resFamilyTitle">Oriental</h2>
-        <p id="resFamilyDesc" style="color:var(--text-muted); font-size:15px;"></p>
-      </div>
-      <div class="section-head"><div><span class="eyebrow">Selección</span><h2>Tres para empezar</h2></div></div>
-      <div id="gameResultGrid" class="product-grid"></div>
-      <div class="result-actions">
-        <button id="resAllFamilyBtn" class="btn btn-outline" onclick="openFamilyInShop()">Ver todos</button>
-        <button class="btn btn-ghost" onclick="startGame()">Jugar de nuevo</button>
-        <button class="btn btn-primary" onclick="shareGameWhatsApp()">Contarlo por WhatsApp</button>
-      </div>
-    </section>
-
     <section id="view-shop" class="view">
-      <div class="section-head"><div><span class="eyebrow">Catálogo</span><h2>Tienda EM Perfumería</h2></div><button class="btn btn-outline btn-sm" onclick="startGame()">Elegir tu fragancia</button></div>
+      <div class="section-head"><div><span class="eyebrow">Catálogo</span><h2>Tienda EM Perfumería</h2></div><button class="btn btn-outline btn-sm" onclick="navigate('prices')">Lista de precios</button></div>
       <div class="filter-panel">
         <div class="chips" id="genderChips">
           <button class="chip active" data-gender="todos" onclick="setShopGender('todos')">Todas</button>
@@ -276,25 +267,55 @@
           <button class="chip" data-gender="unisex" onclick="setShopGender('unisex')">Unisex</button>
         </div>
         <div class="filter-row">
-          <select id="shopBrand" onchange="renderShop()"><option value="todas">Todas las marcas</option></select>
+          <select id="shopBrand" onchange="renderShop()">
+            <option value="todas">Todas las marcas</option>
+            <option value="Afnan">Afnan</option>
+            <option value="Al Haramain">Al Haramain</option>
+            <option value="Antonio Banderas">Antonio Banderas</option>
+            <option value="Armaf">Armaf</option>
+            <option value="Azzaro">Azzaro</option>
+            <option value="Bharara">Bharara</option>
+            <option value="Cacharel">Cacharel</option>
+            <option value="Calvin Klein">Calvin Klein</option>
+            <option value="Carolina Herrera">Carolina Herrera</option>
+            <option value="Chanel">Chanel</option>
+            <option value="Dior">Dior</option>
+            <option value="Dolce & Gabbana">Dolce & Gabbana</option>
+            <option value="Giorgio Armani">Giorgio Armani</option>
+            <option value="Hamidi">Hamidi</option>
+            <option value="Hugo Boss">Hugo Boss</option>
+            <option value="Jean Paul Gaultier">Jean Paul Gaultier</option>
+            <option value="Lancôme">Lancôme</option>
+            <option value="Rabanne">Rabanne</option>
+            <option value="Ralph Lauren">Ralph Lauren</option>
+            <option value="Rayhaan">Rayhaan</option>
+            <option value="Riiffs">Riiffs</option>
+            <option value="Risala Elite">Risala Elite</option>
+            <option value="Valentino">Valentino</option>
+            <option value="Versace">Versace</option>
+            <option value="Yves Saint Laurent">Yves Saint Laurent</option>
+          </select>
           <select id="shopCategory" onchange="renderShop()">
             <option value="todas">Todas las categorías</option>
             <option value="Árabes">Árabes</option>
             <option value="Diseñador">Diseñador</option>
           </select>
-          <select id="shopFamily" onchange="renderShop()"><option value="todas">Todas las familias</option></select>
+          <select id="shopFamily" onchange="renderShop()">
+            <option value="todas">Todas las familias</option>
+            <option value="Cítrica">Cítrica</option><option value="Fougère">Fougère</option>
+            <option value="Amaderada">Amaderada</option><option value="Oriental">Oriental</option><option value="Floral">Floral</option>
+          </select>
           <select id="shopSort" onchange="renderShop()">
             <option value="featured">Orden: Destacados</option><option value="price-asc">Precio: menor a mayor</option>
             <option value="price-desc">Precio: mayor a menor</option><option value="az">Nombre: A–Z</option>
           </select>
         </div>
       </div>
-      <div id="shopCount" style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Cargando catálogo...</div>
+      <div id="shopCount" style="font-size:13px; color:var(--text-muted); margin-bottom:14px;"></div>
       <div id="shopGrid" class="product-grid"></div>
     </section>
 
     <section id="view-prices" class="view">
-      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('shop')">← Volver al catálogo</button>
       <div class="section-head"><div><span class="eyebrow">Consulta rápida</span><h2>Lista de precios</h2></div><button class="btn btn-outline btn-sm" onclick="openWhatsAppGeneral()">Consultar por WhatsApp</button></div>
       <div class="price-tabs" id="priceTabs">
         <button class="price-tab active" data-cat="TODO" onclick="setPriceCat('TODO')">TODO</button>
@@ -308,7 +329,34 @@
           <button data-gender="ella" onclick="setPriceGender('ella')">Ella</button>
           <button data-gender="unisex" onclick="setPriceGender('unisex')">Unisex</button>
         </div>
-        <select id="priceBrand" onchange="renderPriceList()" style="width:auto; min-width:170px; padding:9px 12px; font-size:12px;"><option value="todas">Todas las marcas</option></select>
+        <select id="priceBrand" onchange="renderPriceList()" style="width:auto; min-width:170px; padding:9px 12px; font-size:12px;">
+          <option value="todas">Todas las marcas</option>
+          <option value="Afnan">Afnan</option>
+          <option value="Al Haramain">Al Haramain</option>
+          <option value="Antonio Banderas">Antonio Banderas</option>
+          <option value="Armaf">Armaf</option>
+          <option value="Azzaro">Azzaro</option>
+          <option value="Bharara">Bharara</option>
+          <option value="Cacharel">Cacharel</option>
+          <option value="Calvin Klein">Calvin Klein</option>
+          <option value="Carolina Herrera">Carolina Herrera</option>
+          <option value="Chanel">Chanel</option>
+          <option value="Dior">Dior</option>
+          <option value="Dolce & Gabbana">Dolce & Gabbana</option>
+          <option value="Giorgio Armani">Giorgio Armani</option>
+          <option value="Hamidi">Hamidi</option>
+          <option value="Hugo Boss">Hugo Boss</option>
+          <option value="Jean Paul Gaultier">Jean Paul Gaultier</option>
+          <option value="Lancôme">Lancôme</option>
+          <option value="Rabanne">Rabanne</option>
+          <option value="Ralph Lauren">Ralph Lauren</option>
+          <option value="Rayhaan">Rayhaan</option>
+          <option value="Riiffs">Riiffs</option>
+          <option value="Risala Elite">Risala Elite</option>
+          <option value="Valentino">Valentino</option>
+          <option value="Versace">Versace</option>
+          <option value="Yves Saint Laurent">Yves Saint Laurent</option>
+        </select>
         <input id="priceSearch" type="text" placeholder="Filtrar por nombre o marca..." oninput="renderPriceList()" style="max-width:240px;" />
         <select id="priceSort" onchange="renderPriceList()" style="width:auto; min-width:130px; padding:9px 12px; font-size:12px;">
           <option value="az">A–Z</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option>
@@ -319,12 +367,11 @@
     </section>
 
     <section id="view-detail" class="view">
-      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('shop')">← Volver al catálogo</button>
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('shop')">← Volver a la tienda</button>
       <div id="detailContent"></div>
     </section>
 
     <section id="view-checkout" class="view">
-      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('shop')">← Volver al catálogo</button>
       <div class="section-head"><div><span class="eyebrow">Reserva sin pago previo</span><h2>Finalizar pedido</h2></div></div>
       <div class="checkout-grid">
         <div class="card-box">
@@ -349,11 +396,10 @@
     </section>
 
     <section id="view-track" class="view">
-      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('home')">← Volver al inicio</button>
       <div class="track-card">
         <span class="eyebrow">Tu compra</span>
         <h2 style="font-size:36px; margin-bottom:8px;">Seguí tu pedido</h2>
-        <div class="field"><label>Código del pedido</label><input id="trackCode" type="text" placeholder="EM-261222-A1B2" /></div>
+        <div class="field"><label>Código del pedido</label><input id="trackCode" type="text" placeholder="EM-261222-A1B2" /><small>Demo: <strong>EM-261222-A1B2</strong></small></div>
         <div class="field"><label>Tu correo</label><input id="trackEmail" type="email" placeholder="cliente@ejemplo.com" /></div>
         <button class="btn btn-primary btn-full" onclick="trackOrder()">Ver mi pedido</button>
         <div id="trackResult"></div>
@@ -361,7 +407,6 @@
     </section>
 
     <section id="view-contact" class="view">
-      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('home')">← Volver al inicio</button>
       <div class="contact-card">
         <span class="eyebrow">Atención personalizada</span>
         <h2 style="font-size:36px; margin-bottom:8px;">Contacto</h2>
@@ -375,12 +420,13 @@
         <button class="btn btn-outline btn-full" onclick="openWhatsAppGeneral()">Escribir por WhatsApp</button>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col"><div class="brand" style="margin-bottom:10px;"><div class="brand-mark">EM</div><div><span class="brand-name">EM PERFUMERÍA</span><span class="brand-sub">Salto · Uruguay</span></div></div><p style="font-size:13px; color:var(--text-muted);">Árabes en stock e importados originales por encargo.</p></div>
-      <div class="footer-col"><h4>Comprar</h4><button onclick="navigate('shop'); setShopGender('todos');">Todas las fragancias</button><button onclick="navigate('shop'); setShopGender('ella');">Para ella</button><button onclick="navigate('shop'); setShopGender('el');">Para él</button><button onclick="navigate('shop'); setShopGender('unisex');">Unisex</button><button onclick="startGame();">¿Cuál es tu perfume?</button><button onclick="navigate('prices');">Lista de precios</button></div>
+      <div class="footer-col"><h4>Comprar</h4><button onclick="navigate('shop'); setShopGender('todos');">Todas las fragancias</button><button onclick="navigate('shop'); setShopGender('ella');">Para ella</button><button onclick="navigate('shop'); setShopGender('el');">Para él</button><button onclick="navigate('shop'); setShopGender('unisex');">Unisex</button><button onclick="navigate('prices');">Lista de precios</button></div>
       <div class="footer-col"><h4>Ayuda</h4><button onclick="navigate('track');">Seguí tu pedido</button><button onclick="navigate('contact');">Formulario de contacto</button><button onclick="openWhatsAppGeneral();">Consultas por WhatsApp</button><button onclick="openInfoModal('pagos');">Formas de pago</button><button onclick="openInfoModal('entregas');">Entregas</button></div>
       <div class="footer-col"><h4>Redes</h4><a id="igFooterLink" class="ig-link disabled" href="#" target="_blank" rel="noopener">Instagram (próximamente)</a></div>
     </div>
@@ -388,107 +434,46 @@
 
   <button class="fab-wa" onclick="openWhatsAppGeneral()">Consultanos</button>
   <div id="overlay" class="overlay" onclick="closeAllOverlays()"></div>
-  <aside id="menuDrawer" class="drawer left"><div class="drawer-head"><strong class="serif" style="font-size:22px; color:var(--gold-light);">Menú</strong><button onclick="closeAllOverlays()">×</button></div><div class="drawer-body"><button class="menu-link" onclick="navigate('home'); closeAllOverlays();">Inicio</button><button class="menu-link" onclick="navigate('shop'); setShopGender('todos'); closeAllOverlays();">Todas las fragancias</button><button class="menu-link" onclick="navigate('shop'); setShopGender('ella'); closeAllOverlays();">Para ella</button><button class="menu-link" onclick="navigate('shop'); setShopGender('el'); closeAllOverlays();">Para él</button><button class="menu-link" onclick="navigate('shop'); setShopGender('unisex'); closeAllOverlays();">Unisex</button><button class="menu-link" onclick="startGame(); closeAllOverlays();">¿Cuál es tu perfume?</button><button class="menu-link" onclick="navigate('prices'); closeAllOverlays();">Lista de precios</button><button class="menu-link" onclick="navigate('track'); closeAllOverlays();">Seguí tu pedido</button><button class="menu-link" onclick="navigate('contact'); closeAllOverlays();">Contacto</button></div></aside>
+  <aside id="menuDrawer" class="drawer left"><div class="drawer-head"><strong class="serif" style="font-size:22px; color:var(--gold-light);">Menú</strong><button onclick="closeAllOverlays()">×</button></div><div class="drawer-body"><button class="menu-link" onclick="navigate('home'); closeAllOverlays();">Inicio</button><button class="menu-link" onclick="navigate('shop'); setShopGender('todos'); closeAllOverlays();">Todas las fragancias</button><button class="menu-link" onclick="navigate('shop'); setShopGender('ella'); closeAllOverlays();">Para ella</button><button class="menu-link" onclick="navigate('shop'); setShopGender('el'); closeAllOverlays();">Para él</button><button class="menu-link" onclick="navigate('shop'); setShopGender('unisex'); closeAllOverlays();">Unisex</button><button class="menu-link" onclick="navigate('prices'); closeAllOverlays();">Lista de precios</button><button class="menu-link" onclick="navigate('track'); closeAllOverlays();">Seguí tu pedido</button><button class="menu-link" onclick="navigate('contact'); closeAllOverlays();">Contacto</button></div></aside>
   <aside id="cartDrawer" class="drawer right"><div class="drawer-head"><strong class="serif" style="font-size:22px; color:var(--gold-light);">Tu carrito</strong><button onclick="closeAllOverlays()">×</button></div><div id="cartItems" class="drawer-body"></div><div id="cartFooter" class="drawer-foot"></div></aside>
   <div id="infoModal" class="modal"><h3 id="modalTitle">Información</h3><div id="modalBody"></div><button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="closeAllOverlays()">Cerrar</button></div>
   <div id="toast" class="toast"></div>
 
   <script>
-    const EM_CONFIG = {
-      whatsappNumber: '59896111220',
-      appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyWgfymecYvHuk3nNkIn1VaVXmQrW9Esam2kdrBFxLvEYhZ0hHZHsE5nkEWWiPcnTR6DQ/exec',
-      instagramUrl: ''
-    };
-
-    const GAME_STEPS = [
-      { q: 'Cuando llegás a un lugar, ¿qué preferís?', opts: [
-        { icon: '👀', label: 'Que me miren sin que yo diga nada', scores: { Oriental: 3 } },
-        { icon: '🌿', label: 'Pasar piola, que se note recién de cerca', scores: { Citrica: 2, Floral: 1 } },
-        { icon: '🤝', label: 'Presencia firme, de los que dejan huella', scores: { Amaderada: 3 } }
-      ]},
-      { q: 'Elegí un color que te represente hoy', opts: [
-        { icon: '🟡', label: 'Dorado / Ámbar — cálido y con carácter', scores: { Oriental: 3 } },
-        { icon: '🟢', label: 'Verde hoja — limpio, natural y vivo', scores: { Citrica: 2, Amaderada: 1 } },
-        { icon: '🌸', label: 'Rosa / Lavanda — suave y luminoso', scores: { Floral: 3 } },
-        { icon: '🪵', label: 'Marrón tabaco — sobrio y elegante', scores: { Amaderada: 3 } }
-      ]},
-      { q: '¿Qué comida te tienta más ahora mismo?', opts: [
-        { icon: '🍋', label: 'Algo cítrico y bien fresco (limonada, ceviche)', scores: { Citrica: 3 } },
-        { icon: '🍮', label: 'Algo dulce de confitería (vainilla, caramelo, coco)', scores: { Oriental: 3 } },
-        { icon: '🍖', label: 'Un buen asado o plato especiado', scores: { Amaderada: 2, Oriental: 1 } },
-        { icon: '🍓', label: 'Frutas maduras y algo liviano', scores: { Floral: 3 } }
-      ]},
-      { q: '¿Qué olor de la infancia te despierta más?', opts: [
-        { icon: '🌧️', label: 'Tierra mojada y patio después de la lluvia', scores: { Amaderada: 2, Citrica: 1 } },
-        { icon: '☕', label: 'Café recién hecho y pan tibio en casa', scores: { Oriental: 3 } },
-        { icon: '🌼', label: 'Ropa limpia secándose al sol', scores: { Floral: 2, Citrica: 2 } },
-        { icon: '🍊', label: 'Cáscara de naranja o mandarina', scores: { Citrica: 3 } }
-      ]},
-      { q: '¿Qué te pone de buen humor al instante?', opts: [
-        { icon: '☀️', label: 'Un día de sol y brisa', scores: { Citrica: 3 } },
-        { icon: '🎶', label: 'Una reunión larga con amigos hasta tarde', scores: { Oriental: 2, Floral: 1 } },
-        { icon: '📚', label: 'Un plan tranquilo, orden y calma', scores: { Amaderada: 3 } }
-      ]},
-      { q: '¿En qué momento del año te sentís más cómodo?', opts: [
-        { icon: '🏖️', label: 'Verano pleno, calor y pileta o río', scores: { Citrica: 3 } },
-        { icon: '🧥', label: 'Noches frescas de abrigo y charla', scores: { Oriental: 3 } },
-        { icon: '🍂', label: 'Media estación, todo el año', scores: { Amaderada: 2, Floral: 2 } }
-      ]},
-      { q: '¿Para quién es esta elección?', opts: [
-        { icon: '✨', label: 'Para mí (femenino)', gender: 'ella', scores: { Floral: 2 } },
-        { icon: '⚡', label: 'Para mí (masculino)', gender: 'el', scores: { Amaderada: 2 } },
-        { icon: '🧭', label: 'Unisex / sin etiquetas', gender: 'todos', scores: { Oriental: 1, Citrica: 1 } }
-      ]}
-    ];
-
-    const FAMILY_INFO = {
-      Oriental: 'Especias, ámbar, resinas y calidez. Ideal si buscás estela, memoria y carácter.',
-      Citrica: 'Cítricos, brisa y frescura limpia. Perfecto para moverte liviano y de buen humor.',
-      Floral: 'Flores, frutas y luminosidad. Cercano, elegante y fácil de querer.',
-      Amaderada: 'Maderas, raíces y profundidad. Presencia serena que acompaña todo el día.'
-    };
-
-    let PRODUCTS = [];
-    let gameIdx = 0;
-    let gameAnswers = Array(GAME_STEPS.length).fill(0);
-    let lastGameFamily = 'Oriental';
-    let lastGameGender = 'todos';
-    let state = {
-      view: 'home', globalQuery: '', shopGender: 'todos', priceCat: 'TODO', priceGender: 'todos',
-      cart: JSON.parse(localStorage.getItem('em_cart') || '[]'),
-      orders: JSON.parse(localStorage.getItem('em_orders') || '[]')
-    };
-
-    function fmt(n) { return (n === null || n === undefined || n === '') ? 'Consultar precio' : '$ ' + Math.round(Number(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
-    function bottleSVG(color, size) { return `<svg width="${size}" height="${size}" viewBox="0 0 100 120" fill="none"><rect x="40" y="10" width="20" height="16" rx="3" fill="#D4AF37"/><rect x="22" y="34" width="56" height="72" rx="10" fill="${color || '#1E4938'}" stroke="#D4AF37" stroke-width="1.8"/><rect x="31" y="56" width="38" height="26" rx="3" fill="#0D2018" fill-opacity="0.75" stroke="#D4AF37" stroke-width="0.9"/></svg>`; }
+    const EM_CONFIG = { whatsappNumber: '59896111220', appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyWgfymecYvHuk3nNkIn1VaVXmQrW9Esam2kdrBFxLvEYhZ0hHZHsE5nkEWWiPcnTR6DQ/exec', instagramUrl: '' };
+    const PRODUCTS = [{"id": "afnan-snoi", "brand": "Afnan", "name": "Supremacy Not Only Intense", "ml": "100 ml", "category": "Árabes", "gender": "el", "family": "Amaderada", "concentration": "EDP", "price": 3810, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Masculino (elegante, intenso y amaderado).", "image": "ARABES/afnan-snoi.jpg", "topNotes": "Piña, bergamota, grosella negra y manzana", "heartNotes": "Abedul ahumado, jazmín y pachulí", "baseNotes": "Roble, ámbar gris y almizcle", "profile": "Masculino elegante, intenso y amaderado"}, {"id": "al-haramain-aqua-dubai", "brand": "Al Haramain", "name": "Amber Oud Aqua Dubai", "ml": "100 ml", "category": "Árabes", "gender": "unisex", "family": "Cítrica", "concentration": "Extrait", "price": 4399, "status": "Disponible", "featured": true, "color": "#2B3A2E", "desc": "Bergamota, mandarina, melón, piña y grosella negra.", "image": "ARABES/al-haramain-aqua-dubai.jpg", "topNotes": "Bergamota, mandarina, melón, piña y grosella negra", "heartNotes": "Notas acuáticas, té verde y flores suaves", "baseNotes": "Almizcle blanco, ámbar suave y maderas claras", "profile": "Unisex / Quienes buscan frescura frutal con fondo suave"}, {"id": "al-haramain-detour-noir", "brand": "Al Haramain", "name": "Detour Noir", "ml": "100 ml", "category": "Árabes", "gender": "unisex", "family": "Oriental", "concentration": "EDP", "price": 2099, "status": "A pedido", "featured": false, "color": "#4A351D", "desc": "Manzana, lavanda, vainilla, pachulí y cardamomo.", "image": "ARABES/al-haramain-detour-noir.jpg", "topNotes": "Manzana, lavanda y bergamota", "heartNotes": "Cardamomo, jazmín y violeta", "baseNotes": "Vainilla, pachulí y sándalo", "profile": "Quienes buscan un perfume cálido, especiado y dulce"}, {"id": "al-haramain-laventure", "brand": "Al Haramain", "name": "L'Aventure", "ml": "100 ml", "category": "Árabes", "gender": "el", "family": "Cítrica", "concentration": "EDP", "price": 2859, "status": "Disponible", "featured": true, "color": "#3B2432", "desc": "Limón, bergamota, elemí, jazmín y pachulí.", "image": "ARABES/al-haramain-laventure.jpg", "topNotes": "Limón, bergamota y elemí", "heartNotes": "Jazmín, lirio de los valles y maderas", "baseNotes": "Pachulí, almizcle y ámbar", "profile": "Quienes buscan frescura cítrica con carácter"}, {"id": "al-haramain-laventure-femme", "brand": "Al Haramain", "name": "L'Aventure Femme", "ml": "100 ml", "category": "Árabes", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 3360, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Piña, grosellas negras, bergamota, rosa, almizcle y vainilla.", "image": "ARABES/al-haramain-laventure-femme.jpg", "topNotes": "Piña, grosellas negras y bergamota", "heartNotes": "Frutas silvestres, rosa y fresa", "baseNotes": "Cedro, sándalo, ámbar y vainilla", "profile": "Femenino, luminoso y distinguido"}, {"id": "armaf-cdnim", "brand": "Armaf", "name": "Club de Nuit Intense Man", "ml": "105 ml", "category": "Árabes", "gender": "el", "family": "Amaderada", "concentration": "EDP", "price": 3690, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Masculino (potente, ahumado y versátil).", "image": "ARABES/armaf-cdnim.jpg", "topNotes": "Limón, bergamota, piña y manzana", "heartNotes": "Abedul, jazmín y rosa", "baseNotes": "Almizcle, ámbar gris, pachulí y vainilla", "profile": "Masculino potente, ahumado y versátil"}, {"id": "armaf-cdn-maleka", "brand": "Armaf", "name": "Club de Nuit Maleka", "ml": "105 ml", "category": "Árabes", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 4480, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Lichi, bergamota, pimienta rosa, praliné y sándalo.", "image": "ARABES/armaf-cdn-maleka.jpg", "topNotes": "Lichi, bergamota y pimienta rosa", "heartNotes": "Raíz de lirio, acorde floral y praliné", "baseNotes": "Sándalo, ambroxan y maderas suaves", "profile": "Femenino, moderno y chispeante"}, {"id": "armaf-cdn-women", "brand": "Armaf", "name": "Club de Nuit Women", "ml": "105 ml", "category": "Árabes", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 3690, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Naranja, bergamota, durazno, rosa, jazmín y vainilla.", "image": "ARABES/armaf-cdn-women.jpg", "topNotes": "Naranja, bergamota, toronja y durazno", "heartNotes": "Rosa, jazmín, geranio y lichi", "baseNotes": "Pachulí, vainilla y almizcle", "profile": "Femenino, clásico y sofisticado"}, {"id": "armaf-odyssey-bahamas", "brand": "Armaf", "name": "Odyssey Ba Ha Mas", "ml": "100 ml", "category": "Árabes", "gender": "unisex", "family": "Cítrica", "concentration": "EDP", "price": 2790, "status": "Disponible", "featured": false, "color": "#4A351D", "desc": "Melón, pera, manzana verde, sal, algas marinas y almizcle.", "image": "ARABES/armaf-odyssey-bahamas.jpg", "topNotes": "Melón, pera y manzana verde", "heartNotes": "Acorde salino, algas marinas y notas tropicales", "baseNotes": "Cedro y almizcle", "profile": "Unisex fresco, tropical y playero"}, {"id": "armaf-odyssey-mandarin", "brand": "Armaf", "name": "Odyssey Mandarin Sky", "ml": "100 ml", "category": "Árabes", "gender": "unisex", "family": "Cítrica", "concentration": "EDP", "price": 2769, "status": "Disponible", "featured": false, "color": "#3B2432", "desc": "Mandarina, naranja, azafrán, caramelo y tonka.", "image": "ARABES/armaf-odyssey-mandarin.jpg", "topNotes": "Mandarina, naranja y azafrán", "heartNotes": "Caramelo y acorde frutal", "baseNotes": "Haba tonka y maderas suaves", "profile": "Quienes buscan frescura cítrica moderna con toque goloso"}, {"id": "hamidi-al-mukhmal-jawa", "brand": "Hamidi", "name": "Al Mukhmal Jawa", "ml": "100 ml", "category": "Árabes", "gender": "unisex", "family": "Oriental", "concentration": "EDP", "price": 1680, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Unisex (original, especiado y dulce).", "image": "ARABES/hamidi-al-mukhmal-jawa.jpg", "topNotes": "Especias suaves y salida frutal", "heartNotes": "Resinas cálidas y flores orientales", "baseNotes": "Ámbar, maderas y dulzor ambarado", "profile": "Unisex original, especiado y dulce"}, {"id": "hamidi-fondue-exotic", "brand": "Hamidi", "name": "Fondue Exotic", "ml": "100 ml", "category": "Árabes", "gender": "ella", "family": "Oriental", "concentration": "EDP", "price": 1680, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Cereza, frambuesa, frutos rojos, algodón de azúcar y caramelo.", "image": "ARABES/hamidi-fondue-exotic.jpg", "topNotes": "Cereza, frambuesa y frutos rojos", "heartNotes": "Algodón de azúcar y caramelo", "baseNotes": "Vainilla y almizcle suave", "profile": "Femenino, juvenil y goloso"}, {"id": "hamidi-insignia-sable", "brand": "Hamidi", "name": "Insignia Sable", "ml": "105 ml", "category": "Árabes", "gender": "el", "family": "Amaderada", "concentration": "EDP", "price": 1680, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Bergamota, pimienta, lavanda, pachulí, vetiver y cedro.", "image": "ARABES/hamidi-insignia-sable.jpg", "topNotes": "Bergamota, pimienta y lavanda", "heartNotes": "Pimienta rosa, Sichuan, geranio y elemí", "baseNotes": "Pachulí, vetiver, ambroxan, ládano y cedro", "profile": "Sobrio y elegante, poco dulzor"}, {"id": "hamidi-ishq-absolute", "brand": "Hamidi", "name": "Ishq Absolute", "ml": "100 ml", "category": "Árabes", "gender": "unisex", "family": "Fougère", "concentration": "EDP", "price": 1680, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Unisex (frescura salina moderna).", "image": "ARABES/hamidi-ishq-absolute.jpg", "topNotes": "Brisa marina y cítricos suaves", "heartNotes": "Notas aromáticas y maderas limpias", "baseNotes": "Almizcle y ámbar seco", "profile": "Unisex de frescura salina moderna"}, {"id": "rayhaan-aquatica", "brand": "Rayhaan", "name": "Aquatica", "ml": "100 ml", "category": "Árabes", "gender": "unisex", "family": "Cítrica", "concentration": "EDP", "price": 2389, "status": "Disponible", "featured": false, "color": "#4A351D", "desc": "Coco, lima, bergamota, mandarina y ron blanco.", "image": "", "topNotes": "Coco, lima, bergamota y mandarina", "heartNotes": "Ron blanco y acorde tropical", "baseNotes": "Maderas claras y almizcle", "profile": "Quienes buscan frescura tropical y veraniega"}, {"id": "riiffs-momento", "brand": "Riiffs", "name": "Momento", "ml": "100 ml", "category": "Árabes", "gender": "unisex", "family": "Oriental", "concentration": "Extrait", "price": 2389, "status": "Disponible", "featured": false, "color": "#3B2432", "desc": "Azúcar, azafrán, mandarina, haba tonka y rosa damascena.", "image": "ARABES/riiffs-momento.jpg", "topNotes": "Azúcar, azafrán y mandarina", "heartNotes": "Rosa damascena y acorde especiado", "baseNotes": "Haba tonka, ámbar y maderas", "profile": "Intenso, dulce y de mucha duración (noche e invierno)"}, {"id": "risala-burj-noir", "brand": "Risala Elite", "name": "Burj Noir", "ml": "100 ml", "category": "Árabes", "gender": "el", "family": "Oriental", "concentration": "EDP", "price": 2190, "status": "Disponible", "featured": false, "color": "#1B3447", "desc": "Bergamota, limón, pimienta rosa, jengibre y lavanda.", "image": "ARABES/risala-burj-noir.jpg", "topNotes": "Bergamota, limón y pimienta rosa", "heartNotes": "Jengibre y lavanda", "baseNotes": "Maderas orientales, ámbar y almizcle", "profile": "Carácter nocturno, especiado y envolvente"}, {"id": "risala-epic-onyx", "brand": "Risala Elite", "name": "Epic Onyx", "ml": "100 ml", "category": "Árabes", "gender": "el", "family": "Amaderada", "concentration": "EDP", "price": 2190, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Lima, pimienta blanca, notas marinas y ámbar gris.", "image": "ARABES/risala-epic-onyx.jpg", "topNotes": "Lima, pimienta blanca y notas marinas", "heartNotes": "Acorde acuático y especias suaves", "baseNotes": "Ámbar gris, vainilla y maderas", "profile": "Frescas con profundidad, vainilla y maderas"}, {"id": "risala-kefi-frappe", "brand": "Risala Elite", "name": "Kefi Frappé", "ml": "100 ml", "category": "Árabes", "gender": "unisex", "family": "Oriental", "concentration": "EDP", "price": 2015, "status": "Disponible", "featured": false, "color": "#1E4938", "desc": "Caramelo, miel, café, nuez, almizcle, vainilla y sándalo.", "image": "ARABES/risala-kefi-frappe.jpg", "topNotes": "Caramelo, miel y cumarina", "heartNotes": "Café tostado y nuez", "baseNotes": "Almizcle, vainilla y sándalo", "profile": "Amantes del café (tostado, cálido y cremoso)"}, {"id": "blue-seduction", "brand": "Antonio Banderas", "name": "Blue Seduction EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Cítrica", "concentration": "EDT", "price": 1379, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Acuático, melón fresco y menta. Joven, uso diario informal.", "image": "MASCULINOS/blue-seduction.jpg", "topNotes": "Melón fresco, bergamota y menta", "heartNotes": "Acorde acuático y manzana verde", "baseNotes": "Ámbar y almizcle limpio", "profile": "Joven, uso diario informal"}, {"id": "versace-pour-homme", "brand": "Versace", "name": "Versace Pour Homme EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Cítrica", "concentration": "EDT", "price": 4499, "status": "A pedido", "featured": false, "color": "#4A351D", "desc": "Cítrico, limpio y aromático. Clásico, todas las edades / calor.", "image": "MASCULINOS/versace-pour-homme.jpg", "topNotes": "Limón, bergamota y neroli", "heartNotes": "Salvia, jacinto y cedro", "baseNotes": "Haba tonka, almizcle y ámbar", "profile": "Clásico, todas las edades / calor"}, {"id": "dylan-blue-homme", "brand": "Versace", "name": "Dylan Blue Pour Homme EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Fougère", "concentration": "EDT", "price": 4569, "status": "A pedido", "featured": false, "color": "#3B2432", "desc": "Fresco especiado con ambroxan. Versátil, día y salidas casuales.", "image": "MASCULINOS/dylan-blue.jpg", "topNotes": "Bergamota, toronja y notas acuáticas", "heartNotes": "Pimienta negra, hojas de violeta y papiro", "baseNotes": "Incienso, almizcle, haba tonka y azafrán", "profile": "Versátil, día y salidas casuales"}, {"id": "adg-profondo", "brand": "Giorgio Armani", "name": "Acqua di Giò Profondo EDP 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Fougère", "concentration": "EDP", "price": 6749, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Marino intenso, mineral y lavanda. Adulto, elegante / verano.", "image": "MASCULINOS/acqua-di-gio-profondo.jpg", "topNotes": "Notas marinas y mandarina verde", "heartNotes": "Romero, lavanda y ciprés", "baseNotes": "Ámbar mineral y pachulí", "profile": "Adulto, elegante / verano"}, {"id": "sauvage-edt", "brand": "Dior", "name": "Sauvage EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Fougère", "concentration": "EDT", "price": 6009, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Bergamota, pimienta y ambroxan. Dinámico, muy cumplidor.", "image": "MASCULINOS/sauvage-edt.jpg", "topNotes": "Bergamota de Calabria y pimienta", "heartNotes": "Lavanda, pimienta rosa y vetiver", "baseNotes": "Ambroxan y cedro", "profile": "Dinámico, muy cumplidor"}, {"id": "ysl-y-edp", "brand": "Yves Saint Laurent", "name": "Y Eau de Parfum 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Amaderada", "concentration": "EDP", "price": 6209, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Manzana verde, salvia y maderas. Joven adulto, trabajo y noche.", "image": "MASCULINOS/ysl-y-edp.jpg", "topNotes": "Manzana verde, bergamota y jengibre", "heartNotes": "Salvia, enebro y geranio", "baseNotes": "Haba tonka, cedro y vetiver", "profile": "Joven adulto, trabajo y noche"}, {"id": "bleu-de-chanel", "brand": "Chanel", "name": "Bleu de Chanel EDP 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Amaderada", "concentration": "EDP", "price": 7699, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Cítrico amaderado, incienso suave. Ejecutivo, formal y refinado.", "image": "MASCULINOS/bleu-de-chanel.jpg", "topNotes": "Toronja, limón, menta y pimienta rosa", "heartNotes": "Jengibre, nuez moscada y jazmín", "baseNotes": "Incienso, vetiver, cedro y sándalo", "profile": "Ejecutivo, formal y refinado"}, {"id": "sauvage-eau-forte", "brand": "Dior", "name": "Sauvage Eau Forte 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Fougère", "concentration": "Parfum/Sin alcohol", "price": 8759, "status": "A pedido", "featured": false, "color": "#4A351D", "desc": "Especiado frío, lavanda y maderas. Moderno, sin alcohol / diario.", "image": "MASCULINOS/sauvage-eau-forte.jpg", "topNotes": "Especias frías y acorde cítrico", "heartNotes": "Lavanda aromática", "baseNotes": "Maderas limpias y almizcle", "profile": "Moderno, sin alcohol / diario"}, {"id": "le-male-edt", "brand": "Jean Paul Gaultier", "name": "Le Male EDT 125 ml", "ml": "125 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "EDT", "price": 4709, "status": "A pedido", "featured": false, "color": "#3B2432", "desc": "Menta, lavanda y vainilla clásica. Atemporal, tarde y noche.", "image": "MASCULINOS/le-male-edt.jpg", "topNotes": "Menta, lavanda, bergamota y cardamomo", "heartNotes": "Canela, comino y flor de azahar", "baseNotes": "Vainilla, haba tonka, ámbar y sándalo", "profile": "Atemporal, tarde y noche"}, {"id": "polo-red", "brand": "Ralph Lauren", "name": "Polo Red EDT 125 ml", "ml": "125 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "EDT", "price": 4819, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Arándano rojo, café y azafrán. Joven, enérgico / casual.", "image": "MASCULINOS/polo-red.jpg", "topNotes": "Arándano rojo, toronja y limón", "heartNotes": "Azafrán y salvia", "baseNotes": "Café, ámbar y madera roja", "profile": "Joven, enérgico / casual"}, {"id": "212-men-nyc", "brand": "Carolina Herrera", "name": "212 Men NYC EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Fougère", "concentration": "EDT", "price": 5539, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Cítrico verde, jengibre y almizcle. Urbano, oficina y primavera.", "image": "MASCULINOS/212-men-nyc.jpg", "topNotes": "Hojas verdes, pomelo y bergamota", "heartNotes": "Jengibre, gardenia y violeta", "baseNotes": "Sándalo, incienso y almizcle", "profile": "Urbano, oficina y primavera"}, {"id": "bad-boy-cobalt", "brand": "Carolina Herrera", "name": "Bad Boy Cobalt EDP 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Amaderada", "concentration": "EDP", "price": 5749, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Ciruela, lavanda y vetiver terroso. Joven moderno, versátil.", "image": "MASCULINOS/bad-boy-cobalt.jpg", "topNotes": "Pimienta rosa y lavanda", "heartNotes": "Ciruela y geranio", "baseNotes": "Vetiver terroso, trufa y roble", "profile": "Joven moderno, versátil"}, {"id": "polo-67-set", "brand": "Ralph Lauren", "name": "Polo 67 (Set) EDT 125+40+10 ml", "ml": "125+40+10 ml", "category": "Diseñador", "gender": "el", "family": "Amaderada", "concentration": "EDT Set", "price": 6139, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Aromática amaderada y fresca. Moderno y activo / diario, oficina.", "image": "", "topNotes": "Piña, bergamota y acordes frutales", "heartNotes": "Salvia, semillas de lino y lavanda", "baseNotes": "Vetiver, sándalo y gamuza", "profile": "Moderno y activo / diario, oficina"}, {"id": "boss-bottled", "brand": "Hugo Boss", "name": "Boss Bottled EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Amaderada", "concentration": "EDT", "price": 4499, "status": "A pedido", "featured": false, "color": "#4A351D", "desc": "Manzana, canela y sándalo. Clásico, oficina y reuniones.", "image": "MASCULINOS/boss-bottled.jpg", "topNotes": "Manzana, ciruela, cítricos y musgo", "heartNotes": "Canela, clavo y caoba", "baseNotes": "Vainilla, sándalo, cedro y vetiver", "profile": "Clásico, oficina y reuniones"}, {"id": "boss-bottled-elixir", "brand": "Hugo Boss", "name": "Boss Bottled Elixir 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Amaderada", "concentration": "Elixir", "price": 5789, "status": "A pedido", "featured": false, "color": "#3B2432", "desc": "Incienso, cardamomo y vetiver. Maduro, eventos y clima frío.", "image": "MASCULINOS/boss-bottled-elixir.jpg", "topNotes": "Incienso y cardamomo", "heartNotes": "Vetiver y pachulí", "baseNotes": "Ládano y resinas oscuras", "profile": "Maduro, eventos y clima frío"}, {"id": "armani-code", "brand": "Giorgio Armani", "name": "Armani Code EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "EDT", "price": 5959, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Mandarina verde, lavanda y tonka. Seductor, citas y noche.", "image": "MASCULINOS/armani-code.jpg", "topNotes": "Mandarina verde y limón", "heartNotes": "Lavanda, anís estrellado y romero", "baseNotes": "Haba tonka, cuero y almizcle", "profile": "Seductor, citas y noche"}, {"id": "armani-code-parfum", "brand": "Giorgio Armani", "name": "Armani Code Parfum 75 ml", "ml": "75 ml", "category": "Diseñador", "gender": "el", "family": "Amaderada", "concentration": "Parfum", "price": 5789, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Iris empolvado, haba tonka y cedro. Sofisticado, formal y gala.", "image": "MASCULINOS/armani-code-parfum.jpg", "topNotes": "Bergamota y hojas de bergamota", "heartNotes": "Iris empolvado y esclarea", "baseNotes": "Haba tonka y cedro", "profile": "Sofisticado, formal y gala"}, {"id": "black-xs", "brand": "Rabanne", "name": "Black XS EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "EDT", "price": 3889, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Cítricos dulces, praliné y canela. Joven, noche y salidas.", "image": "MASCULINOS/black-xs.jpg", "topNotes": "Limón y salvia", "heartNotes": "Praliné, canela y bálsamo de Tolú", "baseNotes": "Pachulí, ámbar negro y ébano", "profile": "Joven, noche y salidas"}, {"id": "bharara-king", "brand": "Bharara", "name": "Bharara King EDP 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "EDP", "price": 4129, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Frutas tropicales, vainilla y ámbar. Juvenil, fiesta / gran estela.", "image": "MASCULINOS/bharara-king.jpg", "topNotes": "Naranja, limón y bergamota", "heartNotes": "Notas frutales tropicales", "baseNotes": "Vainilla, ámbar y almizcle blanco", "profile": "Juvenil, fiesta / gran estela"}, {"id": "jp-scandal-homme", "brand": "Jean Paul Gaultier", "name": "Scandal Pour Homme EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "EDT", "price": 5679, "status": "A pedido", "featured": false, "color": "#4A351D", "desc": "Caramelo salado, salvia y vetiver. Joven, llamativo / boliche.", "image": "MASCULINOS/scandal-pour-homme.jpg", "topNotes": "Mandarina y esclarea", "heartNotes": "Caramelo salado y haba tonka", "baseNotes": "Vetiver", "profile": "Joven, llamativo / boliche"}, {"id": "one-million-200", "brand": "Rabanne", "name": "1 Million EDT 200 ml", "ml": "200 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "EDT", "price": 6419, "status": "A pedido", "featured": false, "color": "#3B2432", "desc": "Canela, cuero, mandarina y ámbar. Icónico, fiestas y formato XL.", "image": "MASCULINOS/1-million.jpg", "topNotes": "Mandarina, menta y toronja", "heartNotes": "Canela, rosa y especias", "baseNotes": "Cuero, ámbar y pachulí", "profile": "Icónico, fiestas y formato XL"}, {"id": "le-male-le-parfum", "brand": "Jean Paul Gaultier", "name": "Le Male Le Parfum EDP 125 ml", "ml": "125 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "EDP", "price": 5599, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Cardamomo, iris, lavanda y vainilla. Elegante, citas y noche.", "image": "MASCULINOS/le-male-le-parfum.jpg", "topNotes": "Cardamomo", "heartNotes": "Lavanda e iris", "baseNotes": "Vainilla y maderas orientales", "profile": "Elegante, citas y noche"}, {"id": "212-vip-black", "brand": "Carolina Herrera", "name": "212 VIP Black EDP 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "EDP", "price": 5889, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Absenta, anís, lavanda y vainilla negra. Joven, fiesta y noche.", "image": "MASCULINOS/212-vip-black.jpg", "topNotes": "Absenta, anís e hinojo", "heartNotes": "Lavanda", "baseNotes": "Vainilla negra y almizcle", "profile": "Joven, fiesta y noche"}, {"id": "most-wanted-intense", "brand": "Azzaro", "name": "The Most Wanted EDP Intense 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "EDP Intense", "price": 5789, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Cardamomo, toffee y amberwood. Joven adulto, citas e invierno.", "image": "MASCULINOS/the-most-wanted.jpg", "topNotes": "Cardamomo", "heartNotes": "Acorde de toffee", "baseNotes": "Amberwood", "profile": "Joven adulto, citas e invierno"}, {"id": "le-male-elixir", "brand": "Jean Paul Gaultier", "name": "Le Male Elixir Parfum 125 ml", "ml": "125 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "Parfum", "price": 6009, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Miel, tabaco, vainilla y benjuí. Intenso, noche fría y fiesta.", "image": "MASCULINOS/le-male-elixir.jpg", "topNotes": "Lavanda y menta", "heartNotes": "Miel y tabaco", "baseNotes": "Vainilla, haba tonka y benjuí", "profile": "Intenso, noche fría y fiesta"}, {"id": "invictus-victory-elixir", "brand": "Rabanne", "name": "Invictus Victory Elixir 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Oriental", "concentration": "Elixir", "price": 6589, "status": "A pedido", "featured": false, "color": "#4A351D", "desc": "Incienso, vainilla intensa y ámbar. Audaz, noche y frío.", "image": "MASCULINOS/invictus-victory-elixir.jpg", "topNotes": "Lavanda y pimienta negra", "heartNotes": "Incienso y nuez moscada", "baseNotes": "Vainilla intensa y ámbar", "profile": "Audaz, noche y frío"}, {"id": "bad-boy-elixir", "brand": "Carolina Herrera", "name": "Bad Boy Elixir 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Amaderada", "concentration": "Elixir", "price": 6889, "status": "A pedido", "featured": false, "color": "#3B2432", "desc": "Salvia, cuero oscuro y madera de cedro. Sofisticado, nocturno.", "image": "MASCULINOS/bad-boy-elixir.jpg", "topNotes": "Salvia", "heartNotes": "Cuero oscuro", "baseNotes": "Madera de cedro", "profile": "Sofisticado, nocturno"}, {"id": "sauvage-parfum", "brand": "Dior", "name": "Sauvage Parfum 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "el", "family": "Amaderada", "concentration": "Parfum", "price": 8759, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Sándalo cremoso, haba tonka y mandarina. Distinguido, gala.", "image": "MASCULINOS/sauvage-parfum.jpg", "topNotes": "Bergamota y mandarina", "heartNotes": "Olibano y especias suaves", "baseNotes": "Sándalo cremoso y haba tonka", "profile": "Distinguido, gala"}, {"id": "dg-light-blue", "brand": "Dolce & Gabbana", "name": "D&G Light Blue EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "ella", "family": "Cítrica", "concentration": "EDT", "price": 6199, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Cítrico frutal con cedro y manzana verde. Verano y uso diario.", "image": "FEMENINOS/dg-light-blue.jpg", "topNotes": "Manzana verde, limón siciliano y cedro", "heartNotes": "Rosa blanca, jazmín y bambú", "baseNotes": "Ámbar, almizcle y cedro", "profile": "Verano y uso diario"}, {"id": "acqua-di-gioia", "brand": "Giorgio Armani", "name": "Armani Acqua di Gioia EDP 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "ella", "family": "Fougère", "concentration": "EDP", "price": 5249, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Floral acuático con menta, limón y jazmín. Limpio y natural.", "image": "FEMENINOS/acqua-di-gioia.jpg", "topNotes": "Limón triturado y menta", "heartNotes": "Jazmín de agua, peonía y cedro", "baseNotes": "Azúcar moreno, ládano y cedro", "profile": "Limpio y natural"}, {"id": "ralph-lauren-ralph", "brand": "Ralph Lauren", "name": "Ralph EDT 50 ml", "ml": "50 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDT", "price": 3259, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Floral frutal fresco y vibrante. Uso cotidiano y aire libre.", "image": "FEMENINOS/ralph-lauren-ralph.jpg", "topNotes": "Hojas de manzano, mandarina y osmanto", "heartNotes": "Magnolia, boronia y fresia", "baseNotes": "Almizcle e iris blanco", "profile": "Uso cotidiano y aire libre"}, {"id": "ch-212-nyc-w", "brand": "Carolina Herrera", "name": "CH 212 NYC EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDT", "price": 4799, "status": "A pedido", "featured": false, "color": "#4A351D", "desc": "Floral amaderado almizclado urbano. Oficina y día a día.", "image": "FEMENINOS/ch-212-nyc.jpg", "topNotes": "Flor de azahar, bergamota y mandarina", "heartNotes": "Camelia, gardenia, lirio y rosa", "baseNotes": "Sándalo y almizcle blanco", "profile": "Oficina y día a día"}, {"id": "cacharel-noa", "brand": "Cacharel", "name": "Cacharel Noa EDT 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDT", "price": 5039, "status": "A pedido", "featured": false, "color": "#3B2432", "desc": "Floral almizclado suave y atalcado. Piel recién perfumada.", "image": "FEMENINOS/cacharel-noa.jpg", "topNotes": "Almizcle blanco, peonía y ciruela", "heartNotes": "Rosa, lirio y jazmín", "baseNotes": "Café, incienso, vainilla y cedro", "profile": "Piel recién perfumada"}, {"id": "ck-eternity", "brand": "Calvin Klein", "name": "CK Eternity EDP 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 4249, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Floral clásico de flores blancas y cítricos. Ámbito laboral.", "image": "FEMENINOS/ck-eternity.jpg", "topNotes": "Cítricos, fresia y mandarina", "heartNotes": "Clavel, azucena, violeta y rosa", "baseNotes": "Sándalo, ámbar y almizcle", "profile": "Ámbito laboral"}, {"id": "lancome-idole", "brand": "Lancôme", "name": "Lancôme Idôle EDP 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 6039, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Chipre floral con rosa, jazmín y almizcle. Elegante y limpio.", "image": "FEMENINOS/lancome-idole.jpg", "topNotes": "Pera y bergamota", "heartNotes": "Rosa de Isparta, rosa de Mayo y jazmín", "baseNotes": "Almizcle blanco y vainilla", "profile": "Elegante y limpio"}, {"id": "lancome-idole-now", "brand": "Lancôme", "name": "Lancôme Idôle Now EDP 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "ella", "family": "Oriental", "concentration": "EDP", "price": 5589, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Floral ambarado con rosa, orquídea y vainilla. Cálido y cremoso.", "image": "FEMENINOS/lancome-idole-now.jpg", "topNotes": "Acorde de rosa", "heartNotes": "Orquídea", "baseNotes": "Vainilla cremosa y ámbar", "profile": "Cálido y cremoso"}, {"id": "ch-212-vip-rose", "brand": "Carolina Herrera", "name": "CH 212 VIP Rosé EDP 80 ml", "ml": "80 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 5579, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Floral frutal con champán rosado y durazno. Celebraciones y tardes.", "image": "FEMENINOS/ch-212-vip-rose.jpg", "topNotes": "Champán rosado y pimienta rosa", "heartNotes": "Rosa y flor de duraznero", "baseNotes": "Almizcle blanco y maderas", "profile": "Celebraciones y tardes"}, {"id": "ch-good-girl-blush", "brand": "Carolina Herrera", "name": "CH Good Girl Blush EDP 80 ml", "ml": "80 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 6449, "status": "A pedido", "featured": false, "color": "#4A351D", "desc": "Floral empolvado con peonía y vainilla suave. Dulce y sofisticado.", "image": "FEMENINOS/ch-good-girl-blush.jpg", "topNotes": "Bergamota y almendra amarga", "heartNotes": "Peonía e ylang-ylang", "baseNotes": "Vainilla suave y cumarina", "profile": "Dulce y sofisticado"}, {"id": "ch-la-bomba", "brand": "Carolina Herrera", "name": "CH La Bomba EDP 80 ml", "ml": "80 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 5959, "status": "A pedido", "featured": false, "color": "#3B2432", "desc": "Floral frutal vibrante con notas tropicales. Alegre y llamativo.", "image": "FEMENINOS/ch-la-bomba.jpg", "topNotes": "Frutas tropicales y cítricos", "heartNotes": "Flores luminosas", "baseNotes": "Ámbar y maderas suaves", "profile": "Alegre y llamativo"}, {"id": "rabanne-fame", "brand": "Rabanne", "name": "Rabanne Fame EDP 80 ml", "ml": "80 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 5919, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Floral amaderado frutal con mango e incienso. Audaz y exótico.", "image": "FEMENINOS/rabanne-fame.jpg", "topNotes": "Mango y bergamota", "heartNotes": "Jazmín e incienso", "baseNotes": "Sándalo y vainilla", "profile": "Audaz y exótico"}, {"id": "lady-million", "brand": "Rabanne", "name": "Rabanne Lady Million EDP 80 ml", "ml": "80 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 5539, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Floral frutal amaderado con miel y frambuesa. Glamuroso.", "image": "FEMENINOS/lady-million.jpg", "topNotes": "Frambuesa, neroli y limón de Amalfi", "heartNotes": "Jazmín, flor de azahar y gardenia", "baseNotes": "Miel blanca, pachulí y ámbar", "profile": "Glamuroso"}, {"id": "olympea", "brand": "Rabanne", "name": "Rabanne Olympéa EDP 80 ml", "ml": "80 ml", "category": "Diseñador", "gender": "ella", "family": "Oriental", "concentration": "EDP", "price": 5499, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Ambarado floral con vainilla salada y jazmín. Duradero.", "image": "FEMENINOS/olympea.jpg", "topNotes": "Mandarina verde, jazmín de agua y flor de jengibre", "heartNotes": "Vainilla salada", "baseNotes": "Madera de cachemira y ámbar gris", "profile": "Duradero"}, {"id": "ysl-libre", "brand": "Yves Saint Laurent", "name": "YSL Libre EDP 90 ml", "ml": "90 ml", "category": "Diseñador", "gender": "ella", "family": "Oriental", "concentration": "EDP", "price": 6589, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Floral ambarado con lavanda y flor de azahar. Elegante y versátil.", "image": "FEMENINOS/ysl-libre.jpg", "topNotes": "Lavanda, mandarina y grosella negra", "heartNotes": "Flor de azahar y jazmín", "baseNotes": "Vainilla de Madagascar, cedro y ámbar", "profile": "Elegante y versátil"}, {"id": "armani-si", "brand": "Giorgio Armani", "name": "Armani Sì EDP 50 ml", "ml": "50 ml", "category": "Diseñador", "gender": "ella", "family": "Amaderada", "concentration": "EDP", "price": 5039, "status": "A pedido", "featured": false, "color": "#4A351D", "desc": "Chipre frutal con grosellas negras y vainilla. Refinado.", "image": "FEMENINOS/armani-si.jpg", "topNotes": "Néctar de grosella negra", "heartNotes": "Rosa de Mayo y fresia", "baseNotes": "Vainilla, pachulí y notas amaderadas", "profile": "Refinado"}, {"id": "versace-eros-femme", "brand": "Versace", "name": "Versace Eros Pour Femme", "ml": "Consultar", "category": "Diseñador", "gender": "ella", "family": "Amaderada", "concentration": "EDP", "price": null, "status": "A pedido", "featured": false, "color": "#3B2432", "desc": "Consultar precio. Floral amaderado almizclado con limón siciliano.", "image": "FEMENINOS/versace-eros-femme.jpg", "topNotes": "Limón siciliano, bergamota y granada", "heartNotes": "Flor de limonero, jazmín y peonía", "baseNotes": "Sándalo, almizcle y ambroxan", "profile": "Consultar precio · Elegante y fresco"}, {"id": "la-vie-est-belle", "brand": "Lancôme", "name": "Lancôme La Vie Est Belle EDP 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "ella", "family": "Oriental", "concentration": "EDP", "price": 5959, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Floral frutal gourmand con iris, praliné y vainilla.", "image": "FEMENINOS/la-vie-est-belle.jpg", "topNotes": "Grosella negra y pera", "heartNotes": "Iris, jazmín y flor de azahar", "baseNotes": "Praliné, vainilla, pachulí y tonka", "profile": "Clásico dulce y envolvente"}, {"id": "jpg-la-belle", "brand": "Jean Paul Gaultier", "name": "JPG La Belle EDP 50 ml", "ml": "50 ml", "category": "Diseñador", "gender": "ella", "family": "Oriental", "concentration": "EDP", "price": 4549, "status": "A pedido", "featured": false, "color": "#5A4318", "desc": "Ambarado avainillado con pera y vetiver. Citas y tardes frescas.", "image": "FEMENINOS/jpg-la-belle.jpg", "topNotes": "Pera", "heartNotes": "Vetiver", "baseNotes": "Vainilla ambarada", "profile": "Citas y tardes frescas"}, {"id": "jpg-scandal", "brand": "Jean Paul Gaultier", "name": "JPG Scandal EDP 80 ml", "ml": "80 ml", "category": "Diseñador", "gender": "ella", "family": "Oriental", "concentration": "EDP", "price": 5789, "status": "A pedido", "featured": false, "color": "#1E4938", "desc": "Chipre floral con miel, gardenia y caramelo. Intenso.", "image": "FEMENINOS/jpg-scandal.jpg", "topNotes": "Naranja sanguina y mandarina", "heartNotes": "Miel, gardenia, jazmín y durazno", "baseNotes": "Pachulí, cera de abeja y caramelo", "profile": "Intenso"}, {"id": "valentino-donna-bir", "brand": "Valentino", "name": "Valentino Donna Born in Roma 100 ml", "ml": "100 ml", "category": "Diseñador", "gender": "ella", "family": "Oriental", "concentration": "EDP", "price": 6989, "status": "A pedido", "featured": false, "color": "#2B3A2E", "desc": "Ambarado floral con jazmín y vainilla bourbon. Moderno.", "image": "FEMENINOS/valentino-donna.jpg", "topNotes": "Grosella negra, pimienta rosa y bergamota", "heartNotes": "Jazmín sambac y té de jazmín", "baseNotes": "Vainilla bourbon, cachemira y guayacán", "profile": "Moderno"}, {"id": "ch-good-girl", "brand": "Carolina Herrera", "name": "CH Good Girl EDP 80 ml", "ml": "80 ml", "category": "Diseñador", "gender": "ella", "family": "Oriental", "concentration": "EDP", "price": 5869, "status": "A pedido", "featured": false, "color": "#4A351D", "desc": "Ambarado floral con haba tonka, cacao y nardos. Noche.", "image": "FEMENINOS/ch-good-girl.jpg", "topNotes": "Almendra y café", "heartNotes": "Nardos y jazmín sambac", "baseNotes": "Haba tonka, cacao y sándalo", "profile": "Noche"}, {"id": "ch-very-good-girl", "brand": "Carolina Herrera", "name": "CH Very Good Girl EDP 80 ml", "ml": "80 ml", "category": "Diseñador", "gender": "ella", "family": "Floral", "concentration": "EDP", "price": 6449, "status": "A pedido", "featured": false, "color": "#3B2432", "desc": "Floral frutal con grosella roja, lichi y rosa. Eventos.", "image": "FEMENINOS/ch-very-good-girl.jpg", "topNotes": "Grosella roja y lichi", "heartNotes": "Rosa", "baseNotes": "Vetiver y vainilla", "profile": "Eventos"}, {"id": "ysl-black-opium", "brand": "Yves Saint Laurent", "name": "YSL Black Opium EDP 90 ml", "ml": "90 ml", "category": "Diseñador", "gender": "ella", "family": "Oriental", "concentration": "EDP", "price": 6539, "status": "A pedido", "featured": false, "color": "#1B3447", "desc": "Ambarado avainillado con café negro y flor blanca. Nocturno.", "image": "FEMENINOS/ysl-black-opium.jpg", "topNotes": "Pera, pimienta rosa y flor de azahar", "heartNotes": "Café negro, jazmín y almendra amarga", "baseNotes": "Vainilla, pachulí y cedro", "profile": "Nocturno"}];
+    let state = { view: 'home', globalQuery: '', shopGender: 'todos', priceCat: 'TODO', priceGender: 'todos', cart: JSON.parse(localStorage.getItem('em_cart') || '[]'), orders: JSON.parse(localStorage.getItem('em_orders') || '[]') };
+    if (!state.orders.some(o => o.code === 'EM-261222-A1B2')) {
+      state.orders.unshift({ code: 'EM-261222-A1B2', email: 'cliente@ejemplo.com', status: 'Pendiente de confirmación por WhatsApp', total: 4399, items: [{ name: 'Amber Oud Aqua Dubai', qty: 1, price: 4399 }], date: '22/12/2026' });
+      localStorage.setItem('em_orders', JSON.stringify(state.orders));
+    }
+    function fmt(n) { return (n === null || n === undefined) ? 'Consultar precio' : '$ ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    function bottleSVG(color, size) { return `<svg width="${size}" height="${size}" viewBox="0 0 100 120" fill="none"><rect x="40" y="10" width="20" height="16" rx="3" fill="#D4AF37"/><rect x="22" y="34" width="56" height="72" rx="10" fill="${color}" stroke="#D4AF37" stroke-width="1.8"/><rect x="31" y="56" width="38" height="26" rx="3" fill="#0D2018" fill-opacity="0.75" stroke="#D4AF37" stroke-width="0.9"/></svg>`; }
     function imgFallback(img, color, size) {
       const src = img.getAttribute('src') || '';
       const step = Number(img.dataset.fbStep || '0');
       const base = src.replace(/\.(jpe?g|png|webp)$/i, '');
-      const candidates = [base + '.jpeg', base + '.JPG', base + '.JPEG', base + '.png', base + '.webp'];
+      const altFolder = src.startsWith('ARABES/') ? src.replace('ARABES/', 'arabes/')
+        : src.startsWith('MASCULINOS/') ? src.replace('MASCULINOS/', 'masculinos/')
+        : src.startsWith('FEMENINOS/') ? src.replace('FEMENINOS/', 'femeninos/') : src;
+      const altBase = altFolder.replace(/\.(jpe?g|png|webp)$/i, '');
+      const candidates = [base + '.jpeg', base + '.JPG', base + '.JPEG', base + '.png', base + '.webp', altFolder, altBase + '.jpeg', altBase + '.png'];
       if (step < candidates.length) { img.dataset.fbStep = String(step + 1); img.src = candidates[step]; return; }
-      if (img.parentElement) img.parentElement.innerHTML = bottleSVG(color, size);
+      const parent = img.parentElement;
+      if (parent) parent.innerHTML = bottleSVG(color, size);
     }
     function mediaHTML(p, size) {
       if (!p.image) return bottleSVG(p.color, size);
       return `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="imgFallback(this,'${p.color}',${size})" />`;
     }
-    function statusMeta(p) {
-      const s = String((p && p.status) || '').toLowerCase();
-      const qty = Number((p && p.qty) || 0);
-      if ((s === 'disponible' || s === 'en stock' || s === 'stock') && qty > 0) return { label: `En stock (${qty})`, cls: 'badge-stock' };
-      return { label: 'A pedido', cls: '' };
+    function statusMeta(status) {
+      const s = String(status || '').toLowerCase();
+      if (s === 'agotado' || s === 'sin inventario') return { label: 'Agotado', cls: 'badge-soldout', soldOut: true };
+      if (s === 'disponible' || s === 'en stock') return { label: 'En stock', cls: 'badge-stock', soldOut: false };
+      return { label: 'A pedido', cls: '', soldOut: false };
     }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window.__toastT); window.__toastT = setTimeout(() => t.classList.remove('show'), 2000); }
-    function navigate(view) {
-      state.view = view;
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + view).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (view === 'shop') renderShop();
-      if (view === 'prices') renderPriceList();
-      if (view === 'checkout') renderCheckoutSummary();
-    }
+    function navigate(view) { state.view = view; document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-' + view).classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); if (view === 'shop') renderShop(); if (view === 'prices') renderPriceList(); if (view === 'checkout') renderCheckoutSummary(); }
     function jumpSearch() {
       const q = document.getElementById('headerSearch').value.trim();
       document.getElementById('priceSearch').value = q;
@@ -500,94 +485,25 @@
       const fam = document.getElementById('shopFamily'); if (fam) fam.value = 'todas';
       navigate('shop');
     }
-
-    function startGame() { gameIdx = 0; gameAnswers = Array(GAME_STEPS.length).fill(0); renderGameStep(); navigate('game'); }
-    function renderGameStep() {
-      const step = GAME_STEPS[gameIdx];
-      document.getElementById('gameBar').style.width = `${Math.round(((gameIdx + 1) / GAME_STEPS.length) * 100)}%`;
-      document.getElementById('gameStepMeta').textContent = `${gameIdx + 1} DE ${GAME_STEPS.length}`;
-      document.getElementById('gameQuestion').textContent = step.q;
-      document.getElementById('gameOptions').innerHTML = step.opts.map((o, i) => `<button class="game-opt ${gameAnswers[gameIdx] === i ? 'active' : ''}" onclick="gameAnswers[${gameIdx}]=${i}; renderGameStep();"><span style="font-size:18px;">${o.icon || '●'}</span><span>${o.label}</span></button>`).join('');
-      document.getElementById('gameBackBtn').style.visibility = gameIdx === 0 ? 'hidden' : 'visible';
-      document.getElementById('gameNextBtn').textContent = gameIdx === GAME_STEPS.length - 1 ? 'Ver mi resultado' : 'Siguiente →';
-    }
-    function gamePrev() { if (gameIdx > 0) { gameIdx--; renderGameStep(); } }
-    function gameNext() {
-      if (gameIdx < GAME_STEPS.length - 1) { gameIdx++; renderGameStep(); return; }
-      const tally = { Oriental: 0, Citrica: 0, Floral: 0, Amaderada: 0 };
-      let chosenGender = 'todos';
-      GAME_STEPS.forEach((step, idx) => {
-        const opt = step.opts[gameAnswers[idx] || 0];
-        Object.entries(opt.scores || {}).forEach(([k, v]) => tally[k] = (tally[k] || 0) + v);
-        if (opt.gender) chosenGender = opt.gender;
-      });
-      const bestFam = Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0];
-      lastGameFamily = bestFam;
-      lastGameGender = chosenGender;
-      document.getElementById('resFamilyTitle').textContent = bestFam;
-      document.getElementById('resFamilyDesc').textContent = FAMILY_INFO[bestFam] || 'Fragancias seleccionadas para tu estilo.';
-      document.getElementById('resAllFamilyBtn').textContent = `Ver todos los ${bestFam}`;
-      const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const famPatterns = {
-        Oriental: /oriental|ambar|especia|dulce|vainilla|gourmand|resina|oud|habatonka|haba tonka|caramelo|cafe/,
-        Citrica: /citric|fresc|acuat|bergamota|limon|naranja|mandarina|pomelo|neroli|verano|marino/,
-        Floral: /floral|rosa|jazmin|frutal|lavanda|neroli|iris|peonia|ylang|suave|dulce/,
-        Amaderada: /amader|madera|cedro|sandalo|vetiver|pachuli|chipre|cuero|tabaco|musgo|seco/
-      };
-      const rx = famPatterns[bestFam] || new RegExp(norm(bestFam));
-      let pool = PRODUCTS.filter(p => rx.test(norm(`${p.family} ${p.desc} ${p.profile}`)));
-      if (chosenGender !== 'todos') {
-        const gPool = pool.filter(p => p.gender === chosenGender || p.gender === 'unisex');
-        if (gPool.length >= 3) pool = gPool;
-      }
-      if (pool.length < 3) pool = PRODUCTS.slice();
-      // Mezclamos dentro de los que coinciden con la familia (priorizando stock) para que no salgan siempre los mismos 3
-      pool.sort((a, b) => ((b.qty || 0) > 0 ? 1 : 0) - ((a.qty || 0) > 0 ? 1 : 0) || (Math.random() - 0.5));
-      document.getElementById('gameResultGrid').innerHTML = pool.slice(0, 3).map(cardHTML).join('');
-      navigate('game-result');
-    }
-    function openFamilyInShop() {
-      state.shopGender = lastGameGender || 'todos';
-      document.querySelectorAll('#genderChips .chip').forEach(c => c.classList.toggle('active', c.dataset.gender === state.shopGender));
-      const famSel = document.getElementById('shopFamily');
-      if (famSel) {
-        const match = [...famSel.options].find(o => o.value.toLowerCase().includes(lastGameFamily.toLowerCase()));
-        famSel.value = match ? match.value : 'todas';
-      }
-      navigate('shop');
-    }
-    function shareGameWhatsApp() {
-      openWhatsAppText(`Hola EM Perfumería! Hice el juego y me salió la familia ${lastGameFamily}. ¿Qué me recomendás?`);
-    }
-
-    function populateFilters() {
-      const brands = [...new Set(PRODUCTS.map(p => p.brand).filter(Boolean))].sort();
-      const families = [...new Set(PRODUCTS.map(p => p.family).filter(Boolean))].sort();
-      const bOpts = '<option value="todas">Todas las marcas</option>' + brands.map(b => `<option value="${b}">${b}</option>`).join('');
-      const fOpts = '<option value="todas">Todas las familias</option>' + families.map(f => `<option value="${f}">${f}</option>`).join('');
-      const sb = document.getElementById('shopBrand'); if (sb) sb.innerHTML = bOpts;
-      const pb = document.getElementById('priceBrand'); if (pb) pb.innerHTML = bOpts;
-      const sf = document.getElementById('shopFamily'); if (sf) sf.innerHTML = fOpts;
-      const arabes = PRODUCTS.filter(p => p.category === 'Árabes').length;
-      const sub = document.getElementById('heroSubtitle');
-      if (sub) sub.textContent = `${PRODUCTS.length} fragancias originales en Salto (${arabes} árabes y ${PRODUCTS.length - arabes} importados de diseñador). Armás tu pedido sin pagar nada en la web y recién abonás cuando confirmamos disponibilidad y total por WhatsApp.`;
-      const allBtn = document.getElementById('seeAllBtn');
-      if (allBtn) allBtn.textContent = `Ver todos (${PRODUCTS.length})`;
-    }
-
     function cardHTML(p) {
       const g = p.gender === 'ella' ? 'Ella' : (p.gender === 'el' ? 'Él' : 'Unisex');
-      const st = statusMeta(p);
-      const actionBtn = p.price
-        ? `<button class="btn btn-primary btn-full btn-sm" onclick="addToCart('${p.id}')">Agregar</button>`
-        : `<button class="btn btn-outline btn-full btn-sm" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar</button>`;
-      return `<article class="product-card"><div class="product-media" onclick="openProduct('${p.id}')">${mediaHTML(p, 108)}</div><div class="product-body"><div class="p-brand">${p.brand} · ${p.category}</div><div class="p-name" onclick="openProduct('${p.id}')">${p.name}</div><div class="p-meta">${g} · ${p.ml || ''}</div><div class="p-family-tag">Familia: ${p.family || '—'}</div><div class="p-profile">Para: ${p.profile || '—'}</div><div class="p-price-row"><div class="p-price" style="margin-top:0;">${fmt(p.price)}</div><span class="badge ${st.cls}">${st.label}</span></div><div class="p-actions">${actionBtn}</div></div></article>`;
+      const st = statusMeta(p.status);
+      const actionBtn = st.soldOut
+        ? `<button class="btn btn-ghost btn-full btn-sm" onclick="openWhatsAppText('Hola, quisiera saber cuándo vuelve ${p.name}')">Avisame</button>`
+        : (p.price ? `<button class="btn btn-primary btn-full btn-sm" onclick="addToCart('${p.id}')">Agregar</button>` : `<button class="btn btn-outline btn-full btn-sm" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar</button>`);
+      return `<article class="product-card"><div class="product-media" onclick="openProduct('${p.id}')">${mediaHTML(p, 108)}</div><div class="product-body"><div class="p-brand">${p.brand} · ${p.category}</div><div class="p-name" onclick="openProduct('${p.id}')">${p.name}</div><div class="p-meta">${g} · ${p.ml} · ${p.concentration}</div><div class="p-family-tag">Familia: ${p.family}</div><div class="p-profile">Para: ${p.profile}</div><div class="p-price-row"><div class="p-price" style="margin-top:0;">${fmt(p.price)}</div><span class="badge ${st.cls}">${st.label}</span></div><div class="p-actions">${actionBtn}</div></div></article>`;
     }
-    function renderHome() {
-      const feat = PRODUCTS.filter(p => p.featured);
-      const list = feat.length ? feat : PRODUCTS.slice(0, 6);
-      document.getElementById('homeFeatured').innerHTML = list.slice(0, 6).map(cardHTML).join('');
+    function renderStockStrip() {
+      const el = document.getElementById('stockStrip');
+      if (!el) return;
+      const inStock = PRODUCTS.filter(p => {
+        const s = String(p.status || '').toLowerCase();
+        return s === 'disponible' || s === 'en stock';
+      });
+      const list = inStock.length ? inStock : PRODUCTS.filter(p => p.featured).slice(0, 8);
+      el.innerHTML = list.map(p => `<div class="stock-tile" onclick="openProduct('${p.id}')"><div class="stock-tile-img">${mediaHTML(p, 64)}</div><div class="stock-tile-name">${p.name}</div></div>`).join('');
     }
+    function renderHome() { renderStockStrip(); document.getElementById('homeFeatured').innerHTML = PRODUCTS.filter(p => p.featured).slice(0, 6).map(cardHTML).join(''); }
     function setShopGender(g) { state.shopGender = g; document.querySelectorAll('#genderChips .chip').forEach(c => c.classList.toggle('active', c.dataset.gender === g)); if (state.view === 'shop') renderShop(); }
     function renderShop() {
       const q = ((document.getElementById('headerSearch').value || state.globalQuery || '')).trim().toLowerCase();
@@ -613,34 +529,36 @@
       if (sort === 'price-asc') list.sort((a, b) => (a.price || 999999) - (b.price || 999999));
       if (sort === 'price-desc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
       document.getElementById('priceListContainer').innerHTML = list.map(p => {
-        const st = statusMeta(p);
-        const actionBtn = p.price
-          ? `<button class="btn-plus" onclick="addToCart('${p.id}')" title="Agregar al carrito">+</button>`
-          : `<button class="btn btn-outline btn-sm" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar</button>`;
-        return `<div class="price-row"><div class="price-thumb">${mediaHTML(p, 38)}</div><div><div class="pr-brand">${p.brand} · ${p.gender === 'ella' ? 'Ella' : (p.gender === 'el' ? 'Él' : 'Unisex')} <span class="badge-inline ${st.cls}">${st.label}</span></div><div class="pr-name" onclick="openProduct('${p.id}')">${p.name}</div><div class="pr-sub">${p.category} · <strong>${p.family || '—'}</strong></div><div class="pr-sub">Perfil: ${p.profile || '—'}</div><div class="pr-price">${fmt(p.price)}</div></div><div>${actionBtn}</div></div>`;
+        const st = statusMeta(p.status);
+        const actionBtn = st.soldOut
+          ? `<button class="btn btn-ghost btn-sm" onclick="openWhatsAppText('Hola, quisiera saber cuándo vuelve ${p.name}')">Avisame</button>`
+          : (p.price ? `<button class="btn-plus" onclick="addToCart('${p.id}')" title="Agregar al carrito">+</button>` : `<button class="btn btn-outline btn-sm" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar</button>`);
+        return `<div class="price-row"><div class="price-thumb">${mediaHTML(p, 38)}</div><div><div class="pr-brand">${p.brand} · ${p.gender === 'ella' ? 'Ella' : (p.gender === 'el' ? 'Él' : 'Unisex')} <span class="badge-inline ${st.cls}">${st.label}</span></div><div class="pr-name" onclick="openProduct('${p.id}')">${p.name}</div><div class="pr-sub">${p.category} · <strong>${p.family}</strong></div><div class="pr-sub">Perfil: ${p.profile}</div><div class="pr-price">${fmt(p.price)}</div></div><div>${actionBtn}</div></div>`;
       }).join('');
     }
     function openProduct(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      const st = statusMeta(p);
-      const detailBtn = p.price
-        ? `<button class="btn btn-primary" onclick="addToCart('${p.id}')">Agregar al carrito</button>`
-        : `<button class="btn btn-outline" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar por WhatsApp</button>`;
+      const st = statusMeta(p.status);
+      const detailBtn = st.soldOut
+        ? `<button class="btn btn-ghost" onclick="openWhatsAppText('Hola, quisiera saber cuándo vuelve ${p.name}')">Avisame cuando vuelva</button>`
+        : (p.price ? `<button class="btn btn-primary" onclick="addToCart('${p.id}')">Agregar al carrito</button>` : `<button class="btn btn-outline" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar por WhatsApp</button>`);
       document.getElementById('detailContent').innerHTML = `<div class="detail-grid"><div class="detail-visual">${mediaHTML(p, 180)}</div><div class="detail-info">
-        <span class="eyebrow">${p.brand} · ${p.category} · ${p.family || '—'}</span>
+        <span class="eyebrow">${p.brand} · ${p.category} · ${p.family}</span>
         <h1>${p.name}</h1>
-        <p style="color:var(--text-muted);">${p.desc || ''}</p>
-        <div class="profile-pill"><strong>Perfil indicado:</strong> ${p.profile || '—'}</div>
+        <p style="color:var(--text-muted);">${p.desc}</p>
+        <div class="profile-pill"><strong>Perfil indicado:</strong> ${p.profile}</div>
         <div class="pyramid-box">
-          <div class="pyramid-row"><span class="pyramid-label">Notas</span><span>${p.topNotes || '—'}</span></div>
+          <div class="pyramid-row"><span class="pyramid-label">Salida</span><span>${p.topNotes}</span></div>
+          <div class="pyramid-row"><span class="pyramid-label">Corazón</span><span>${p.heartNotes}</span></div>
+          <div class="pyramid-row"><span class="pyramid-label">Fondo</span><span>${p.baseNotes}</span></div>
         </div>
         <div class="detail-price-row"><div class="detail-price" style="margin:0;">${fmt(p.price)}</div><span class="badge ${st.cls}">${st.label}</span></div>${detailBtn}</div></div>`;
       navigate('detail');
     }
     function saveCart() { localStorage.setItem('em_cart', JSON.stringify(state.cart)); updateCartBadge(); }
     function updateCartBadge() { const n = state.cart.reduce((s, i) => s + i.qty, 0); const b = document.getElementById('cartBadge'); b.textContent = n; b.classList.toggle('hidden', n === 0); }
-    function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p || !p.price) { showToast('Consultá el precio por WhatsApp'); return; } const ex = state.cart.find(i => i.id === id); if (ex) ex.qty++; else state.cart.push({ id, qty: 1 }); saveCart(); showToast('Agregado al carrito'); renderCart(); }
+    function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p || !p.price || statusMeta(p.status).soldOut) { showToast('Producto agotado'); return; } const ex = state.cart.find(i => i.id === id); if (ex) ex.qty++; else state.cart.push({ id, qty: 1 }); saveCart(); showToast('Agregado al carrito'); renderCart(); }
     function changeQty(id, d) { const it = state.cart.find(i => i.id === id); if (!it) return; it.qty += d; if (it.qty <= 0) state.cart = state.cart.filter(i => i.id !== id); saveCart(); renderCart(); if (state.view === 'checkout') renderCheckoutSummary(); }
     function renderCart() {
       const items = state.cart.map(ci => ({ ...PRODUCTS.find(p => p.id === ci.id), qty: ci.qty })).filter(x => x && x.price);
@@ -665,7 +583,22 @@
       localStorage.setItem('em_orders', JSON.stringify(state.orders));
       state.cart = []; saveCart();
       if (EM_CONFIG.appsScriptUrl) {
-        fetch(EM_CONFIG.appsScriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'pedido', code, name, phone, email, pay, ship, total, items: items.map(i => `${i.qty}x ${i.name}`).join(', ') }) }).catch(() => {});
+        fetch(EM_CONFIG.appsScriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'pedido',
+            code: code,
+            name: name,
+            phone: phone,
+            email: email,
+            pay: pay,
+            ship: ship,
+            total: total,
+            items: items.map(i => `${i.qty}x ${i.name}`).join(', ')
+          })
+        }).catch(() => {});
       }
       const msg = `Hola EM Perfumería! Reserva ${code} a nombre de ${name}. Ítems: ${items.map(i => `${i.qty}x ${i.name}`).join(', ')}. Pago: ${pay}. Entrega: ${ship}. Total: ${fmt(total)}.`;
       document.getElementById('modalTitle').textContent = 'Reserva registrada';
@@ -684,13 +617,16 @@
     function openInfoModal(type) { document.getElementById('modalTitle').textContent = type === 'pagos' ? 'Formas de pago' : 'Entregas'; document.getElementById('modalBody').innerHTML = type === 'pagos' ? '<p>Pagás recién al confirmar por WhatsApp: <strong>transferencia bancaria</strong> o <strong>Mercado Pago</strong> (hasta 12 cuotas).</p>' : '<p>Coordinación directa en <strong>Salto</strong> o despacho por agencia al interior.</p>'; openModal(); }
     function openWhatsAppGeneral() { openWhatsAppText('Hola EM Perfumería! Quiero consultar disponibilidad.'); }
     function openWhatsAppText(msg) { window.open(`https://wa.me/${EM_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank'); }
+    updateCartBadge(); renderHome();
 
     function applyInstagramLink() {
       const a = document.getElementById('igFooterLink');
-      if (!a || !EM_CONFIG.instagramUrl || !EM_CONFIG.instagramUrl.trim()) return;
-      a.href = EM_CONFIG.instagramUrl.trim();
-      a.textContent = 'Instagram @' + EM_CONFIG.instagramUrl.replace(/https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/$/, '');
-      a.classList.remove('disabled');
+      if (!a) return;
+      if (EM_CONFIG.instagramUrl && EM_CONFIG.instagramUrl.trim()) {
+        a.href = EM_CONFIG.instagramUrl.trim();
+        a.textContent = 'Instagram @' + EM_CONFIG.instagramUrl.replace(/https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/$/, '');
+        a.classList.remove('disabled');
+      }
     }
     async function submitContact() {
       const name = document.getElementById('ctName').value.trim();
@@ -698,36 +634,54 @@
       const msg = document.getElementById('ctMsg').value.trim();
       const st = document.getElementById('ctStatus');
       if (!name || !reply || !msg) { st.style.color = 'var(--danger)'; st.textContent = 'Completá todos los campos.'; return; }
+      if (!EM_CONFIG.appsScriptUrl) {
+        st.style.color = 'var(--gold-light)';
+        st.textContent = 'Formulario listo. Falta pegar la URL de Apps Script en EM_CONFIG para enviar directo a tu correo.';
+        return;
+      }
       st.style.color = 'var(--text-muted)'; st.textContent = 'Enviando...';
       try {
-        await fetch(EM_CONFIG.appsScriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'contacto', name, reply, message: msg }) });
+        await fetch(EM_CONFIG.appsScriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'contacto', name, reply, message: msg })
+        });
         st.style.color = 'var(--ok)'; st.textContent = '¡Mensaje enviado! Te responderemos a la brevedad.';
-        document.getElementById('ctName').value = ''; document.getElementById('ctReply').value = ''; document.getElementById('ctMsg').value = '';
+        document.getElementById('ctName').value = '';
+        document.getElementById('ctReply').value = '';
+        document.getElementById('ctMsg').value = '';
       } catch (e) {
         st.style.color = 'var(--danger)'; st.textContent = 'No se pudo enviar. Probá por WhatsApp.';
       }
     }
-
-    async function loadCatalogFromSheet() {
+    async function syncStockFromSheet() {
+      if (!EM_CONFIG.appsScriptUrl) return;
       try {
         const res = await fetch(EM_CONFIG.appsScriptUrl + '?action=productos');
         const data = await res.json();
         if (Array.isArray(data) && data.length) {
-          PRODUCTS = data;
-          populateFilters();
+          const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+          data.forEach(row => {
+            let p = row.id ? PRODUCTS.find(x => x.id === row.id) : null;
+            if (!p && row.name) {
+              const target = norm((row.brand || '') + (row.name || ''));
+              p = PRODUCTS.find(x => norm(x.brand + x.name) === target || norm(x.name) === norm(row.name));
+            }
+            if (p) {
+              if (row.status) p.status = row.status;
+              if (row.price !== undefined && row.price !== '' && Number(row.price) > 0) p.price = Number(row.price);
+            }
+          });
           renderHome();
           if (state.view === 'shop') renderShop();
           if (state.view === 'prices') renderPriceList();
         }
-      } catch (e) {
-        const sc = document.getElementById('shopCount');
-        if (sc) sc.textContent = 'No se pudo cargar la hoja de cálculo. Verificá que el Apps Script esté implementado.';
-      }
+      } catch (e) {}
     }
-
-    updateCartBadge();
     applyInstagramLink();
-    loadCatalogFromSheet();
+    syncStockFromSheet();
+
   </script>
 </body>
 </html>
