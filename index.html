@@ -217,7 +217,7 @@
     </div>
     <div class="quick-bar">
       <div class="quick-search-wrap"><input id="headerSearch" type="text" placeholder="Buscar perfume, marca, familia o nota..." oninput="state.globalQuery=this.value.trim(); if(state.view==='shop') renderShop(); if(state.view==='prices'){ document.getElementById('priceSearch').value=this.value; renderPriceList(); }" onkeydown="if(event.key==='Enter') jumpSearch()" /></div>
-      <button class="btn-prices" onclick="navigate('prices')">Lista de precios</button>
+      
     </div>
   </header>
 
@@ -232,8 +232,8 @@
           <div id="stockStrip" class="stock-strip"></div>
         </div>
         <div class="hero-cta">
-          <button class="btn btn-primary" onclick="startGame()">Descubre tu fragancia</button>
-          <button class="btn btn-outline" onclick="navigate('prices')">Lista de precios</button>
+          <button class="btn btn-primary" onclick="navigate('shop')">Catálogo</button>
+          <button class="btn btn-outline" onclick="startGame()">Descubre tu fragancia</button>
         </div>
       </div>
 
@@ -253,7 +253,7 @@
           <div class="how-step"><div class="how-num">3</div><div><strong>Recién ahí pagás y coordinamos la entrega.</strong><span>Transferencia bancaria o Mercado Pago (hasta 12 cuotas). Entrega en Salto o agencia al interior.</span></div></div>
         </div>
         <div class="hero-cta">
-          <button class="btn btn-primary" onclick="navigate('prices')">Ver lista de precios</button>
+          <button class="btn btn-outline" onclick="navigate('prices')">Ver lista de precios</button>
           <button class="link-underline" onclick="navigate('track')">Seguí tu pedido</button>
         </div>
       </div>
@@ -323,7 +323,7 @@
     </section>
 
     <section id="view-prices" class="view">
-      <div class="section-head"><div><span class="eyebrow">Consulta rápida</span><h2>Lista de precios</h2></div><button class="btn btn-outline btn-sm" onclick="openWhatsAppGeneral()">Consultar por WhatsApp</button></div>
+      <div class="section-head"><div><span class="eyebrow">Consulta rápida</span><h2>Lista de precios</h2></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="navigate('shop')">← Volver al catálogo</button><button class="btn btn-outline btn-sm" onclick="openWhatsAppGeneral()">Consultar por WhatsApp</button></div></div>
       <div class="price-tabs" id="priceTabs">
         <button class="price-tab active" data-cat="TODO" onclick="setPriceCat('TODO')">TODO</button>
         <button class="price-tab" data-cat="Árabes" onclick="setPriceCat('Árabes')">ÁRABES</button>
