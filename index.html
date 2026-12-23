@@ -38,7 +38,6 @@
     .quick-bar { max-width: 1080px; margin: 0 auto; padding: 0 16px 12px; display: flex; gap: 8px; align-items: center; }
     .quick-search-wrap { position: relative; flex: 1; }
     .quick-search-wrap input { padding-top: 9px; padding-bottom: 9px; border-radius: 999px; font-size: 14px; background: var(--surface); }
-    .btn-prices { background: var(--gold); color: var(--dark-ink); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 15px; border-radius: 999px; white-space: nowrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
     .btn-primary { background: var(--gold); color: var(--dark-ink); }
     .btn-outline { background: transparent; color: var(--gold-light); border: 1px solid var(--border-strong); }
@@ -161,6 +160,10 @@
     .contact-card { max-width: 600px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 26px 22px; }
     .ig-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-light); font-size: 14px; margin-top: 6px; }
     .ig-link.disabled { opacity: 0.55; pointer-events: none; }
+    .game-card { max-width: 720px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 26px 22px; }
+    .game-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 14px 0 20px; }
+    .game-opt { padding: 13px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-deep); text-align: left; font-size: 13.5px; color: var(--text-muted); }
+    .game-opt.active { border-color: var(--gold); background: var(--gold-dim); color: var(--gold-light); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -178,7 +181,6 @@
     </div>
     <div class="quick-bar">
       <div class="quick-search-wrap"><input id="headerSearch" type="text" placeholder="Buscar perfume, marca, familia o nota..." oninput="state.globalQuery=this.value.trim(); if(state.view==='shop') renderShop(); if(state.view==='prices'){ document.getElementById('priceSearch').value=this.value; renderPriceList(); }" onkeydown="if(event.key==='Enter') jumpSearch()" /></div>
-      <button class="btn-prices" onclick="navigate('prices')">Lista de precios</button>
     </div>
   </header>
 
@@ -194,7 +196,7 @@
         <p id="heroSubtitle">Catálogo de fragancias originales en Salto. Armás tu pedido sin pagar nada en la web y recién abonás cuando confirmamos disponibilidad y total por WhatsApp.</p>
         <div class="hero-cta">
           <button class="btn btn-primary" onclick="navigate('shop')">Ver catálogo</button>
-          <button class="btn btn-outline" onclick="navigate('prices')">Lista de precios</button>
+          <button class="btn btn-outline" onclick="navigate('game')">Elegir tu fragancia</button>
         </div>
       </div>
 
@@ -214,7 +216,7 @@
           <div class="how-step"><div class="how-num">3</div><div><strong>Recién ahí pagás y coordinamos la entrega.</strong><span>Transferencia bancaria o Mercado Pago (hasta 12 cuotas). Entrega en Salto o agencia al interior.</span></div></div>
         </div>
         <div class="hero-cta">
-          <button class="btn btn-primary" onclick="navigate('prices')">Ver lista de precios</button>
+          <button class="btn btn-primary" onclick="navigate('prices')">Lista de precios</button>
           <button class="link-underline" onclick="navigate('track')">Seguí tu pedido</button>
         </div>
       </div>
@@ -225,8 +227,49 @@
       </div>
     </section>
 
+    <section id="view-game" class="view">
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('home')">← Volver al inicio</button>
+      <div class="game-card">
+        <span class="eyebrow">Juego interactivo</span>
+        <h2 style="font-size:36px; margin-bottom:6px;">Elegí tu fragancia</h2>
+        <p style="color:var(--text-muted); font-size:14px;">Respondé 3 elecciones rápidas y te mostramos las opciones que mejor encajan con vos.</p>
+
+        <div style="margin-top:18px;">
+          <label class="eyebrow">1. Perfil</label>
+          <div class="game-opts" id="gGender">
+            <button class="game-opt active" data-val="todos" onclick="pickGame('gender','todos',this)">Cualquiera</button>
+            <button class="game-opt" data-val="el" onclick="pickGame('gender','el',this)">Para él</button>
+            <button class="game-opt" data-val="ella" onclick="pickGame('gender','ella',this)">Para ella</button>
+            <button class="game-opt" data-val="unisex" onclick="pickGame('gender','unisex',this)">Unisex</button>
+          </div>
+
+          <label class="eyebrow">2. Momento</label>
+          <div class="game-opts" id="gMoment">
+            <button class="game-opt active" data-val="todos" onclick="pickGame('moment','todos',this)">Todo momento</button>
+            <button class="game-opt" data-val="dia" onclick="pickGame('moment','dia',this)">Día / Calor / Oficina</button>
+            <button class="game-opt" data-val="noche" onclick="pickGame('moment','noche',this)">Noche / Citas / Invierno</button>
+          </div>
+
+          <label class="eyebrow">3. Estilo de aroma</label>
+          <div class="game-opts" id="gStyle">
+            <button class="game-opt active" data-val="todos" onclick="pickGame('style','todos',this)">Sorprendeme</button>
+            <button class="game-opt" data-val="fresco" onclick="pickGame('style','fresco',this)">Fresco / Cítrico</button>
+            <button class="game-opt" data-val="dulce" onclick="pickGame('style','dulce',this)">Dulce / Ámbar / Vainilla</button>
+            <button class="game-opt" data-val="madera" onclick="pickGame('style','madera',this)">Amaderado / Elegante</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" onclick="runGameMatch()">Ver mis fragancias recomendadas</button>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><div><span class="eyebrow">Resultado</span><h2>Recomendaciones para vos</h2></div><button class="btn btn-outline btn-sm" onclick="navigate('shop')">Ir al catálogo</button></div>
+        <div id="gameResults" class="product-grid"></div>
+      </div>
+    </section>
+
     <section id="view-shop" class="view">
-      <div class="section-head"><div><span class="eyebrow">Catálogo</span><h2>Tienda EM Perfumería</h2></div><button class="btn btn-outline btn-sm" onclick="navigate('prices')">Lista de precios</button></div>
+      <div class="section-head"><div><span class="eyebrow">Catálogo</span><h2>Tienda EM Perfumería</h2></div><button class="btn btn-outline btn-sm" onclick="navigate('game')">Elegir tu fragancia</button></div>
       <div class="filter-panel">
         <div class="chips" id="genderChips">
           <button class="chip active" data-gender="todos" onclick="setShopGender('todos')">Todas</button>
@@ -255,6 +298,7 @@
     </section>
 
     <section id="view-prices" class="view">
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('shop')">← Volver al catálogo</button>
       <div class="section-head"><div><span class="eyebrow">Consulta rápida</span><h2>Lista de precios</h2></div><button class="btn btn-outline btn-sm" onclick="openWhatsAppGeneral()">Consultar por WhatsApp</button></div>
       <div class="price-tabs" id="priceTabs">
         <button class="price-tab active" data-cat="TODO" onclick="setPriceCat('TODO')">TODO</button>
@@ -281,11 +325,12 @@
     </section>
 
     <section id="view-detail" class="view">
-      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('shop')">← Volver a la tienda</button>
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('shop')">← Volver al catálogo</button>
       <div id="detailContent"></div>
     </section>
 
     <section id="view-checkout" class="view">
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('shop')">← Volver al catálogo</button>
       <div class="section-head"><div><span class="eyebrow">Reserva sin pago previo</span><h2>Finalizar pedido</h2></div></div>
       <div class="checkout-grid">
         <div class="card-box">
@@ -310,6 +355,7 @@
     </section>
 
     <section id="view-track" class="view">
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('home')">← Volver al inicio</button>
       <div class="track-card">
         <span class="eyebrow">Tu compra</span>
         <h2 style="font-size:36px; margin-bottom:8px;">Seguí tu pedido</h2>
@@ -321,6 +367,7 @@
     </section>
 
     <section id="view-contact" class="view">
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:16px;" onclick="navigate('home')">← Volver al inicio</button>
       <div class="contact-card">
         <span class="eyebrow">Atención personalizada</span>
         <h2 style="font-size:36px; margin-bottom:8px;">Contacto</h2>
@@ -339,7 +386,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col"><div class="brand" style="margin-bottom:10px;"><div class="brand-mark">EM</div><div><span class="brand-name">EM PERFUMERÍA</span><span class="brand-sub">Salto · Uruguay</span></div></div><p style="font-size:13px; color:var(--text-muted);">Árabes en stock e importados originales por encargo.</p></div>
-      <div class="footer-col"><h4>Comprar</h4><button onclick="navigate('shop'); setShopGender('todos');">Todas las fragancias</button><button onclick="navigate('shop'); setShopGender('ella');">Para ella</button><button onclick="navigate('shop'); setShopGender('el');">Para él</button><button onclick="navigate('shop'); setShopGender('unisex');">Unisex</button><button onclick="navigate('prices');">Lista de precios</button></div>
+      <div class="footer-col"><h4>Comprar</h4><button onclick="navigate('shop'); setShopGender('todos');">Todas las fragancias</button><button onclick="navigate('shop'); setShopGender('ella');">Para ella</button><button onclick="navigate('shop'); setShopGender('el');">Para él</button><button onclick="navigate('shop'); setShopGender('unisex');">Unisex</button><button onclick="navigate('game');">Elegir tu fragancia</button><button onclick="navigate('prices');">Lista de precios</button></div>
       <div class="footer-col"><h4>Ayuda</h4><button onclick="navigate('track');">Seguí tu pedido</button><button onclick="navigate('contact');">Formulario de contacto</button><button onclick="openWhatsAppGeneral();">Consultas por WhatsApp</button><button onclick="openInfoModal('pagos');">Formas de pago</button><button onclick="openInfoModal('entregas');">Entregas</button></div>
       <div class="footer-col"><h4>Redes</h4><a id="igFooterLink" class="ig-link disabled" href="#" target="_blank" rel="noopener">Instagram (próximamente)</a></div>
     </div>
@@ -347,7 +394,7 @@
 
   <button class="fab-wa" onclick="openWhatsAppGeneral()">Consultanos</button>
   <div id="overlay" class="overlay" onclick="closeAllOverlays()"></div>
-  <aside id="menuDrawer" class="drawer left"><div class="drawer-head"><strong class="serif" style="font-size:22px; color:var(--gold-light);">Menú</strong><button onclick="closeAllOverlays()">×</button></div><div class="drawer-body"><button class="menu-link" onclick="navigate('home'); closeAllOverlays();">Inicio</button><button class="menu-link" onclick="navigate('shop'); setShopGender('todos'); closeAllOverlays();">Todas las fragancias</button><button class="menu-link" onclick="navigate('shop'); setShopGender('ella'); closeAllOverlays();">Para ella</button><button class="menu-link" onclick="navigate('shop'); setShopGender('el'); closeAllOverlays();">Para él</button><button class="menu-link" onclick="navigate('shop'); setShopGender('unisex'); closeAllOverlays();">Unisex</button><button class="menu-link" onclick="navigate('prices'); closeAllOverlays();">Lista de precios</button><button class="menu-link" onclick="navigate('track'); closeAllOverlays();">Seguí tu pedido</button><button class="menu-link" onclick="navigate('contact'); closeAllOverlays();">Contacto</button></div></aside>
+  <aside id="menuDrawer" class="drawer left"><div class="drawer-head"><strong class="serif" style="font-size:22px; color:var(--gold-light);">Menú</strong><button onclick="closeAllOverlays()">×</button></div><div class="drawer-body"><button class="menu-link" onclick="navigate('home'); closeAllOverlays();">Inicio</button><button class="menu-link" onclick="navigate('shop'); setShopGender('todos'); closeAllOverlays();">Todas las fragancias</button><button class="menu-link" onclick="navigate('shop'); setShopGender('ella'); closeAllOverlays();">Para ella</button><button class="menu-link" onclick="navigate('shop'); setShopGender('el'); closeAllOverlays();">Para él</button><button class="menu-link" onclick="navigate('shop'); setShopGender('unisex'); closeAllOverlays();">Unisex</button><button class="menu-link" onclick="navigate('game'); closeAllOverlays();">Elegir tu fragancia</button><button class="menu-link" onclick="navigate('prices'); closeAllOverlays();">Lista de precios</button><button class="menu-link" onclick="navigate('track'); closeAllOverlays();">Seguí tu pedido</button><button class="menu-link" onclick="navigate('contact'); closeAllOverlays();">Contacto</button></div></aside>
   <aside id="cartDrawer" class="drawer right"><div class="drawer-head"><strong class="serif" style="font-size:22px; color:var(--gold-light);">Tu carrito</strong><button onclick="closeAllOverlays()">×</button></div><div id="cartItems" class="drawer-body"></div><div id="cartFooter" class="drawer-foot"></div></aside>
   <div id="infoModal" class="modal"><h3 id="modalTitle">Información</h3><div id="modalBody"></div><button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="closeAllOverlays()">Cerrar</button></div>
   <div id="toast" class="toast"></div>
@@ -360,6 +407,7 @@
     };
 
     let PRODUCTS = [];
+    let gamePick = { gender: 'todos', moment: 'todos', style: 'todos' };
     let state = {
       view: 'home', globalQuery: '', shopGender: 'todos', priceCat: 'TODO', priceGender: 'todos',
       cart: JSON.parse(localStorage.getItem('em_cart') || '[]'),
@@ -386,11 +434,19 @@
       if ((s === 'disponible' || s === 'en stock' || s === 'stock') && qty > 0) {
         return { label: `En stock (${qty})`, cls: 'badge-stock' };
       }
-      // Todo lo demás (Reservado, Vendido, Uso personal, qty 0 o A pedido) queda siempre pedible
       return { label: 'A pedido', cls: '' };
     }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window.__toastT); window.__toastT = setTimeout(() => t.classList.remove('show'), 2000); }
-    function navigate(view) { state.view = view; document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-' + view).classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); if (view === 'shop') renderShop(); if (view === 'prices') renderPriceList(); if (view === 'checkout') renderCheckoutSummary(); }
+    function navigate(view) {
+      state.view = view;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + view).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (view === 'shop') renderShop();
+      if (view === 'prices') renderPriceList();
+      if (view === 'checkout') renderCheckoutSummary();
+      if (view === 'game') runGameMatch();
+    }
     function jumpSearch() {
       const q = document.getElementById('headerSearch').value.trim();
       document.getElementById('priceSearch').value = q;
@@ -401,6 +457,30 @@
       const cat = document.getElementById('shopCategory'); if (cat) cat.value = 'todas';
       const fam = document.getElementById('shopFamily'); if (fam) fam.value = 'todas';
       navigate('shop');
+    }
+
+    function pickGame(field, val, el) {
+      gamePick[field] = val;
+      el.parentElement.querySelectorAll('.game-opt').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      runGameMatch();
+    }
+    function runGameMatch() {
+      const box = document.getElementById('gameResults');
+      if (!box || !PRODUCTS.length) return;
+      const scored = PRODUCTS.map(p => {
+        let score = 0;
+        const txt = `${p.family} ${p.desc} ${p.profile} ${p.name}`.toLowerCase();
+        if (gamePick.gender === 'todos' || p.gender === gamePick.gender || p.gender === 'unisex') score += 3;
+        if (gamePick.moment === 'dia' && /cítric|fresc|verano|oficina|diario|acuát|limpio/.test(txt)) score += 3;
+        if (gamePick.moment === 'noche' && /noche|cita|invierno|ámbar|vainilla|especia|intenso|oud/.test(txt)) score += 3;
+        if (gamePick.style === 'fresco' && /cítric|fresc|acuát|menta|bergamota|limón/.test(txt)) score += 4;
+        if (gamePick.style === 'dulce' && /dulce|vainilla|caramelo|ámbar|goloso|miel|frutal/.test(txt)) score += 4;
+        if (gamePick.style === 'madera' && /amader|cedro|sándalo|vetiver|elegante|cuero/.test(txt)) score += 4;
+        if ((p.qty || 0) > 0) score += 1;
+        return { p, score };
+      }).sort((a, b) => b.score - a.score).slice(0, 6).map(x => x.p);
+      box.innerHTML = scored.map(cardHTML).join('');
     }
 
     function populateFilters() {
@@ -564,6 +644,7 @@
           renderHome();
           if (state.view === 'shop') renderShop();
           if (state.view === 'prices') renderPriceList();
+          if (state.view === 'game') runGameMatch();
         }
       } catch (e) {
         const sc = document.getElementById('shopCount');
