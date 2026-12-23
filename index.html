@@ -77,7 +77,6 @@
     .product-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
     .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; background: #2D2614; color: #F2D675; border: 1px solid #D4AF37; white-space: nowrap; }
     .badge-stock { background: #144D31; color: #DDFCE9; border: 1px solid #5AD18B; }
-    .badge-soldout { background: #5E1D1B; color: #FFE1DF; border: 1px solid #E87D74; }
     .p-price-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .detail-price-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
     .product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 4px; }
@@ -159,7 +158,6 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .badge-inline { display: inline-block; margin-left: 6px; padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: #2D2614; color: #F2D675; border: 1px solid #D4AF37; vertical-align: middle; }
     .badge-inline.badge-stock { background: #144D31; color: #DDFCE9; border-color: #5AD18B; }
-    .badge-inline.badge-soldout { background: #5E1D1B; color: #FFE1DF; border-color: #E87D74; }
     .contact-card { max-width: 600px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 26px 22px; }
     .ig-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-light); font-size: 14px; margin-top: 6px; }
     .ig-link.disabled { opacity: 0.55; pointer-events: none; }
@@ -382,12 +380,14 @@
       if (!p.image) return bottleSVG(p.color, size);
       return `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="imgFallback(this,'${p.color}',${size})" />`;
     }
-    function statusMeta(status) {
-      const s = String(status || '').toLowerCase();
-      if (s === 'agotado' || s === 'sin inventario' || s === 'vendido') return { label: s === 'vendido' ? 'Vendido' : 'Agotado', cls: 'badge-soldout', soldOut: true };
-      if (s === 'disponible' || s === 'en stock') return { label: 'En stock', cls: 'badge-stock', soldOut: false };
-      if (s === 'reservado') return { label: 'Reservado', cls: '', soldOut: false };
-      return { label: 'A pedido', cls: '', soldOut: false };
+    function statusMeta(p) {
+      const s = String((p && p.status) || '').toLowerCase();
+      const qty = Number((p && p.qty) || 0);
+      if ((s === 'disponible' || s === 'en stock' || s === 'stock') && qty > 0) {
+        return { label: `En stock (${qty})`, cls: 'badge-stock' };
+      }
+      // Todo lo demás (Reservado, Vendido, Uso personal, qty 0 o A pedido) queda siempre pedible
+      return { label: 'A pedido', cls: '' };
     }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window.__toastT); window.__toastT = setTimeout(() => t.classList.remove('show'), 2000); }
     function navigate(view) { state.view = view; document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-' + view).classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); if (view === 'shop') renderShop(); if (view === 'prices') renderPriceList(); if (view === 'checkout') renderCheckoutSummary(); }
@@ -420,10 +420,10 @@
 
     function cardHTML(p) {
       const g = p.gender === 'ella' ? 'Ella' : (p.gender === 'el' ? 'Él' : 'Unisex');
-      const st = statusMeta(p.status);
-      const actionBtn = st.soldOut
-        ? `<button class="btn btn-ghost btn-full btn-sm" onclick="openWhatsAppText('Hola, quisiera saber cuándo vuelve ${p.name}')">Avisame</button>`
-        : (p.price ? `<button class="btn btn-primary btn-full btn-sm" onclick="addToCart('${p.id}')">Agregar</button>` : `<button class="btn btn-outline btn-full btn-sm" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar</button>`);
+      const st = statusMeta(p);
+      const actionBtn = p.price
+        ? `<button class="btn btn-primary btn-full btn-sm" onclick="addToCart('${p.id}')">Agregar</button>`
+        : `<button class="btn btn-outline btn-full btn-sm" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar</button>`;
       return `<article class="product-card"><div class="product-media" onclick="openProduct('${p.id}')">${mediaHTML(p, 108)}</div><div class="product-body"><div class="p-brand">${p.brand} · ${p.category}</div><div class="p-name" onclick="openProduct('${p.id}')">${p.name}</div><div class="p-meta">${g} · ${p.ml || ''}</div><div class="p-family-tag">Familia: ${p.family || '—'}</div><div class="p-profile">Para: ${p.profile || '—'}</div><div class="p-price-row"><div class="p-price" style="margin-top:0;">${fmt(p.price)}</div><span class="badge ${st.cls}">${st.label}</span></div><div class="p-actions">${actionBtn}</div></div></article>`;
     }
     function renderHome() {
@@ -456,20 +456,20 @@
       if (sort === 'price-asc') list.sort((a, b) => (a.price || 999999) - (b.price || 999999));
       if (sort === 'price-desc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
       document.getElementById('priceListContainer').innerHTML = list.map(p => {
-        const st = statusMeta(p.status);
-        const actionBtn = st.soldOut
-          ? `<button class="btn btn-ghost btn-sm" onclick="openWhatsAppText('Hola, quisiera saber cuándo vuelve ${p.name}')">Avisame</button>`
-          : (p.price ? `<button class="btn-plus" onclick="addToCart('${p.id}')" title="Agregar al carrito">+</button>` : `<button class="btn btn-outline btn-sm" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar</button>`);
+        const st = statusMeta(p);
+        const actionBtn = p.price
+          ? `<button class="btn-plus" onclick="addToCart('${p.id}')" title="Agregar al carrito">+</button>`
+          : `<button class="btn btn-outline btn-sm" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar</button>`;
         return `<div class="price-row"><div class="price-thumb">${mediaHTML(p, 38)}</div><div><div class="pr-brand">${p.brand} · ${p.gender === 'ella' ? 'Ella' : (p.gender === 'el' ? 'Él' : 'Unisex')} <span class="badge-inline ${st.cls}">${st.label}</span></div><div class="pr-name" onclick="openProduct('${p.id}')">${p.name}</div><div class="pr-sub">${p.category} · <strong>${p.family || '—'}</strong></div><div class="pr-sub">Perfil: ${p.profile || '—'}</div><div class="pr-price">${fmt(p.price)}</div></div><div>${actionBtn}</div></div>`;
       }).join('');
     }
     function openProduct(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      const st = statusMeta(p.status);
-      const detailBtn = st.soldOut
-        ? `<button class="btn btn-ghost" onclick="openWhatsAppText('Hola, quisiera saber cuándo vuelve ${p.name}')">Avisame cuando vuelva</button>`
-        : (p.price ? `<button class="btn btn-primary" onclick="addToCart('${p.id}')">Agregar al carrito</button>` : `<button class="btn btn-outline" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar por WhatsApp</button>`);
+      const st = statusMeta(p);
+      const detailBtn = p.price
+        ? `<button class="btn btn-primary" onclick="addToCart('${p.id}')">Agregar al carrito</button>`
+        : `<button class="btn btn-outline" onclick="openWhatsAppText('Hola, consulto precio de ${p.name}')">Consultar por WhatsApp</button>`;
       document.getElementById('detailContent').innerHTML = `<div class="detail-grid"><div class="detail-visual">${mediaHTML(p, 180)}</div><div class="detail-info">
         <span class="eyebrow">${p.brand} · ${p.category} · ${p.family || '—'}</span>
         <h1>${p.name}</h1>
@@ -483,7 +483,7 @@
     }
     function saveCart() { localStorage.setItem('em_cart', JSON.stringify(state.cart)); updateCartBadge(); }
     function updateCartBadge() { const n = state.cart.reduce((s, i) => s + i.qty, 0); const b = document.getElementById('cartBadge'); b.textContent = n; b.classList.toggle('hidden', n === 0); }
-    function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p || !p.price || statusMeta(p.status).soldOut) { showToast('Producto no disponible'); return; } const ex = state.cart.find(i => i.id === id); if (ex) ex.qty++; else state.cart.push({ id, qty: 1 }); saveCart(); showToast('Agregado al carrito'); renderCart(); }
+    function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p || !p.price) { showToast('Consultá el precio por WhatsApp'); return; } const ex = state.cart.find(i => i.id === id); if (ex) ex.qty++; else state.cart.push({ id, qty: 1 }); saveCart(); showToast('Agregado al carrito'); renderCart(); }
     function changeQty(id, d) { const it = state.cart.find(i => i.id === id); if (!it) return; it.qty += d; if (it.qty <= 0) state.cart = state.cart.filter(i => i.id !== id); saveCart(); renderCart(); if (state.view === 'checkout') renderCheckoutSummary(); }
     function renderCart() {
       const items = state.cart.map(ci => ({ ...PRODUCTS.find(p => p.id === ci.id), qty: ci.qty })).filter(x => x && x.price);
