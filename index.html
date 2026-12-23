@@ -528,14 +528,21 @@
       document.getElementById('resFamilyDesc').textContent = FAMILY_INFO[bestFam] || 'Fragancias seleccionadas para tu estilo.';
       document.getElementById('resAllFamilyBtn').textContent = `Ver todos los ${bestFam}`;
       const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const famKey = norm(bestFam);
-      let pool = PRODUCTS.filter(p => norm(p.family).includes(famKey) || norm(p.desc).includes(famKey));
+      const famPatterns = {
+        Oriental: /oriental|ambar|especia|dulce|vainilla|gourmand|resina|oud|habatonka|haba tonka|caramelo|cafe/,
+        Citrica: /citric|fresc|acuat|bergamota|limon|naranja|mandarina|pomelo|neroli|verano|marino/,
+        Floral: /floral|rosa|jazmin|frutal|lavanda|neroli|iris|peonia|ylang|suave|dulce/,
+        Amaderada: /amader|madera|cedro|sandalo|vetiver|pachuli|chipre|cuero|tabaco|musgo|seco/
+      };
+      const rx = famPatterns[bestFam] || new RegExp(norm(bestFam));
+      let pool = PRODUCTS.filter(p => rx.test(norm(`${p.family} ${p.desc} ${p.profile}`)));
       if (chosenGender !== 'todos') {
         const gPool = pool.filter(p => p.gender === chosenGender || p.gender === 'unisex');
         if (gPool.length >= 3) pool = gPool;
       }
       if (pool.length < 3) pool = PRODUCTS.slice();
-      pool.sort((a, b) => (b.qty || 0) - (a.qty || 0));
+      // Mezclamos dentro de los que coinciden con la familia (priorizando stock) para que no salgan siempre los mismos 3
+      pool.sort((a, b) => ((b.qty || 0) > 0 ? 1 : 0) - ((a.qty || 0) > 0 ? 1 : 0) || (Math.random() - 0.5));
       document.getElementById('gameResultGrid').innerHTML = pool.slice(0, 3).map(cardHTML).join('');
       navigate('game-result');
     }
