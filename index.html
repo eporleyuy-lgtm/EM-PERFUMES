@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EM Perfumería — Fragancias Originales</title>
+  <meta name="description" content="Perfumes originales en Salto. Jugá a ¿A qué olés? y descubrí qué perfume te delata." />
+  <meta property="og:title" content="¿A qué olés?" />
+  <meta property="og:description" content="Ocho decisiones, sin pensar. Te digo quién sos y qué perfume lo delata." />
+  <meta property="og:image" content="https://eporleyuy-lgtm.github.io/EM-PERFUMES/JUEGO/portada.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -211,12 +217,98 @@
     }
 
 
-    .game-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
-    .game-opt { text-align: left; padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-deep); transition: border-color 0.15s, background 0.15s; }
-    .game-opt:hover, .game-opt.selected { border-color: var(--gold); background: var(--gold-dim); }
-    .game-opt strong { display: block; color: var(--gold-light); font-size: 14px; margin-bottom: 3px; }
-    .game-opt span { font-size: 12.5px; color: var(--text-muted); }
 
+    /* ===== Juego: ¿A qué olés? ===== */
+    html.g-lock, html.g-lock body { overflow: hidden; }
+    .g-stage { position: fixed; inset: 0; z-index: 85; display: none; background: #070F0B; color: #FFF8E8; }
+    .g-stage.open { display: block; }
+    .g-stage button { font-family: inherit; }
+    .g-stage button:focus-visible, .g-stage a:focus-visible { outline: 3px solid #FFF8E8; outline-offset: -6px; }
+    .g-serif { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+    .g-x { position: absolute; top: 10px; right: 10px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; font-size: 26px; line-height: 1; color: inherit; background: rgba(0,0,0,0.28); }
+    .g-back { position: absolute; top: 10px; left: 10px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; font-size: 20px; color: inherit; background: rgba(0,0,0,0.28); }
+
+    .g-intro { height: 100%; overflow-y: auto; display: grid; align-content: end; padding: 64px 22px 34px; background: radial-gradient(120% 70% at 85% 8%, #B0124B 0%, rgba(176,18,75,0) 60%), radial-gradient(100% 60% at 0% 30%, #C8371B 0%, rgba(200,55,27,0) 62%), linear-gradient(180deg, #2B0A1E 0%, #070F0B 72%); }
+    .g-intro > div { width: 100%; max-width: 620px; margin: 0 auto; }
+    .g-intro h2 { font-size: clamp(66px, 21vw, 132px); line-height: 0.9; letter-spacing: -0.03em; margin: 0 0 20px; }
+    .g-intro p { font-size: 17px; line-height: 1.45; margin-bottom: 22px; max-width: 36ch; }
+    .g-reto { display: inline-block; font-size: 15px; font-weight: 600; padding: 9px 14px; margin-bottom: 18px; border-radius: 10px; background: #FFF8E8; color: #2B0A1E; }
+    .g-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .g-who button { min-height: 62px; border-radius: 12px; font-size: 16px; font-weight: 700; background: #D4AF37; color: #14100A; }
+    .g-who button:active { transform: scale(0.97); }
+    .g-hint { font-size: 13.5px !important; color: #E6D7C6; margin: 14px 0 0 !important; }
+
+    .g-play { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    .g-top { padding: 62px 22px 18px; text-align: center; }
+    .g-dots { position: absolute; top: 30px; left: 66px; right: 66px; display: flex; gap: 5px; }
+    .g-dots i { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,248,232,0.2); }
+    .g-dots i.on { background: #D4AF37; }
+    .g-q { font-size: clamp(27px, 7.4vw, 44px); line-height: 1.04; max-width: 20ch; margin: 0 auto; text-wrap: balance; min-height: 2.08em; display: grid; place-items: center; }
+    .g-fuse { height: 3px; margin: 14px auto 0; max-width: 220px; background: rgba(255,248,232,0.15); border-radius: 3px; overflow: hidden; }
+    .g-fuse i { display: block; height: 100%; background: #FFF8E8; transform-origin: left; animation: gFuse 7s linear forwards; }
+    @keyframes gFuse { to { transform: scaleX(0); } }
+    .g-tease { font-size: 13.5px; color: #E6D7C6; min-height: 1.5em; margin-top: 6px; }
+    .g-duel { position: relative; display: grid; grid-template-rows: 1fr 1fr; min-height: 0; }
+    .g-opt { position: relative; min-height: 0; overflow: hidden; padding: 14px 100px 14px 24px; text-align: left; display: grid; align-content: center; color: #FFF8E8; transition: filter 0.2s, transform 0.28s, opacity 0.28s; }
+    .g-opt span { font-size: clamp(29px, 8.8vw, 46px); line-height: 1.02; text-wrap: balance; }
+    .g-opt.dark { color: #1B0F08; }
+    .g-opt:hover { filter: brightness(1.09); }
+    .g-duel.picked .g-opt { pointer-events: none; opacity: 0.18; }
+    .g-duel.picked .g-opt.win { opacity: 1; transform: scale(1.035); z-index: 1; }
+    .g-bottle { position: absolute; z-index: 3; right: 16px; top: 50%; width: 76px; transform: translateY(-50%); pointer-events: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)); }
+    .g-bottle rect.l { transition: y 0.4s, height 0.4s; }
+    @media (min-width: 800px) {
+      .g-duel { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+      .g-opt { padding: 30px 110px 30px 56px; }
+      .g-opt + .g-opt { padding: 30px 56px 30px 110px; }
+      .g-opt span { max-width: 13ch; font-size: 46px; }
+      .g-bottle { right: auto; left: 50%; width: 128px; transform: translate(-50%, -50%); }
+    }
+
+    .g-mix { height: 100%; display: grid; place-content: center; justify-items: center; gap: 24px; text-align: center; padding: 20px; }
+    .g-mix svg { width: 150px; animation: gShake 0.42s ease-in-out infinite alternate; }
+    .g-mix p { font-size: 30px; line-height: 1.1; }
+    @keyframes gShake { from { transform: rotate(-9deg) translateY(4px); } to { transform: rotate(9deg) translateY(-4px); } }
+
+    .g-res { height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .g-res-in { max-width: 620px; margin: 0 auto; padding: 66px 20px 40px; }
+    .g-res .g-pre { font-size: 17px; }
+    .g-res h2 { font-size: clamp(58px, 17.5vw, 112px); line-height: 0.84; letter-spacing: -0.03em; margin: 4px 0 14px; animation: gIn 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+    @keyframes gIn { from { transform: translateY(34px) scale(0.93); opacity: 0; } to { transform: none; opacity: 1; } }
+    .g-line { font-size: clamp(23px, 6.2vw, 32px); line-height: 1.12; margin-bottom: 18px; text-wrap: balance; }
+    .g-facts { display: grid; gap: 10px; margin-bottom: 24px; font-size: 15.5px; line-height: 1.42; }
+    .g-facts b { display: block; font-size: 13.5px; }
+    .g-duo { margin: 0 0 24px; padding: 13px 15px; border-radius: 12px; border: 1.5px solid currentColor; font-size: 15px; }
+    .g-card { background: #FFF8E8; color: #1B1410; border-radius: 18px; overflow: hidden; }
+    .g-card-img { position: relative; background: #fff; height: 270px; display: grid; place-items: center; padding: 14px; }
+    .g-card-img img { max-width: 100%; max-height: 242px; object-fit: contain; }
+    .g-pct { position: absolute; left: 14px; top: 14px; padding: 5px 11px; border-radius: 8px; font-size: 15px; font-weight: 700; background: #1B1410; color: #FFF8E8; }
+    .g-card-b { padding: 18px 18px 20px; }
+    .g-card-b h3 { font-size: 32px; line-height: 1; margin-bottom: 4px; }
+    .g-card-b .g-sub { font-size: 14px; color: #5B4C40; margin-bottom: 10px; }
+    .g-card-b p { font-size: 15px; line-height: 1.45; margin-bottom: 14px; }
+    .g-buy { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 25px; font-weight: 700; }
+    .g-buy small { font-size: 13px; font-weight: 600; color: #5B4C40; }
+    .g-btns { display: grid; gap: 9px; }
+    .g-b { min-height: 50px; width: 100%; padding: 10px 16px; border-radius: 12px; font-size: 16px; font-weight: 700; text-align: center; }
+    .g-b.k { background: #1B1410; color: #FFF8E8; }
+    .g-b.o { border: 1.5px solid currentColor; color: inherit; }
+    .g-b.c { background: #FFF8E8; color: #1B1410; }
+    .g-share { margin: 26px 0; }
+    .g-share h3, .g-more h3 { font-size: 29px; line-height: 1.05; margin-bottom: 12px; }
+    .g-mini { width: 100%; display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; text-align: left; padding: 8px; margin-bottom: 8px; border-radius: 12px; background: #FFF8E8; color: #1B1410; }
+    .g-mini img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 8px; }
+    .g-mini strong { display: block; font-size: 15px; line-height: 1.2; }
+    .g-mini em { font-style: normal; font-size: 13px; color: #5B4C40; }
+    .g-mini b { font-size: 15px; white-space: nowrap; padding-right: 6px; }
+    .g-foot { margin-top: 22px; display: grid; gap: 9px; }
+
+    .g-banner { width: 100%; text-align: left; margin: 0 0 24px; padding: 22px 20px; border-radius: 18px; color: #FFF8E8; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: radial-gradient(90% 140% at 100% 0%, #C8371B 0%, rgba(200,55,27,0) 65%), linear-gradient(120deg, #3D0620, #B0124B); }
+    .g-banner strong { display: block; font-size: clamp(38px, 10.5vw, 60px); line-height: 0.86; letter-spacing: -0.02em; margin-bottom: 9px; }
+    .g-banner span { font-size: 14.5px; line-height: 1.35; display: block; max-width: 34ch; }
+    .g-banner i { flex: none; font-style: normal; font-weight: 700; font-size: 16px; padding: 13px 18px; border-radius: 12px; background: #FFF8E8; color: #3D0620; }
+    .toast { z-index: 95; }
+    @media (prefers-reduced-motion: reduce) { .g-mix svg, .g-res h2, .g-fuse i { animation: none; } .g-opt, .g-bottle rect.l { transition: none; } }
   </style>
 </head>
 <body>
@@ -240,6 +332,7 @@
 
   <main class="container">
     <section id="view-home" class="view active">
+      <button class="g-banner" onclick="startGame()"><div><strong class="g-serif">¿A qué olés?</strong><span>Ocho decisiones, sin pensar. Te digo quién sos y qué perfume lo delata.</span></div><i>Jugar</i></button>
       <div class="hero">
         <span class="eyebrow">Árabes en stock e Importados por encargo</span>
         <h1>Tu próxima <em>firma olfativa</em> está acá.</h1>
@@ -251,7 +344,6 @@
         <div class="hero-cta">
           <button class="btn btn-primary" onclick="navigate('shop')">Catálogo</button>
           <button class="btn btn-outline" onclick="openSets()">Sets de regalo</button>
-          <button class="btn btn-outline" onclick="startGame()">Descubre tu fragancia</button>
         </div>
       </div>
 
@@ -448,22 +540,6 @@
       </div>
     </section>
 
-
-    <section id="view-game" class="view">
-      <div class="section-head">
-        <div><span class="eyebrow">Juego de familias olfativas</span><h2>Descubrí tu fragancia</h2></div>
-        <button class="btn btn-outline btn-sm" onclick="navigate('shop')">Ver catálogo completo</button>
-      </div>
-      <div class="card-box" id="gameBox" style="max-width:740px; margin:0 auto;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
-          <div id="gameStepIndicator" class="eyebrow" style="margin:0;">Pregunta 1 de 5</div>
-          <div id="gameScoreBar" style="font-size:12px; color:var(--gold-light); font-weight:600;">Afinidad: Cítrica 0 · Floral 0 · Amaderada 0 · Oriental 0 · Fougère 0</div>
-        </div>
-        <div id="gameQuestion"></div>
-        <div id="gameActions" style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;"></div>
-      </div>
-    </section>
-
   </main>
 
   <footer class="site-footer">
@@ -477,7 +553,8 @@
 
   <button class="fab-wa" onclick="openWhatsAppGeneral()">Consultanos</button>
   <div id="overlay" class="overlay" onclick="closeAllOverlays()"></div>
-  <aside id="menuDrawer" class="drawer left"><div class="drawer-head"><strong class="serif" style="font-size:22px; color:var(--gold-light);">Menú</strong><button onclick="closeAllOverlays()">×</button></div><div class="drawer-body"><button class="menu-link" onclick="navigate('home'); closeAllOverlays();">Inicio</button><button class="menu-link" onclick="startGame(); closeAllOverlays();">Descubrí tu fragancia (Juego)</button><button class="menu-link" onclick="navigate('shop'); setShopGender('todos'); closeAllOverlays();">Todas las fragancias</button><button class="menu-link" onclick="navigate('shop'); setShopGender('ella'); closeAllOverlays();">Para ella</button><button class="menu-link" onclick="navigate('shop'); setShopGender('el'); closeAllOverlays();">Para él</button><button class="menu-link" onclick="navigate('shop'); setShopGender('unisex'); closeAllOverlays();">Unisex</button><button class="menu-link" onclick="openSets();">Sets de regalo</button><button class="menu-link" onclick="navigate('prices'); closeAllOverlays();">Lista de precios</button><button class="menu-link" onclick="navigate('track'); closeAllOverlays();">Seguí tu pedido</button><button class="menu-link" onclick="navigate('contact'); closeAllOverlays();">Contacto</button></div></aside>
+  <div id="gameStage" class="g-stage" role="dialog" aria-modal="true" aria-label="Juego: ¿A qué olés?"></div>
+  <aside id="menuDrawer" class="drawer left"><div class="drawer-head"><strong class="serif" style="font-size:22px; color:var(--gold-light);">Menú</strong><button onclick="closeAllOverlays()">×</button></div><div class="drawer-body"><button class="menu-link" onclick="navigate('home'); closeAllOverlays();">Inicio</button><button class="menu-link" onclick="startGame(); closeAllOverlays();">¿A qué olés? (Juego)</button><button class="menu-link" onclick="navigate('shop'); setShopGender('todos'); closeAllOverlays();">Todas las fragancias</button><button class="menu-link" onclick="navigate('shop'); setShopGender('ella'); closeAllOverlays();">Para ella</button><button class="menu-link" onclick="navigate('shop'); setShopGender('el'); closeAllOverlays();">Para él</button><button class="menu-link" onclick="navigate('shop'); setShopGender('unisex'); closeAllOverlays();">Unisex</button><button class="menu-link" onclick="openSets();">Sets de regalo</button><button class="menu-link" onclick="navigate('prices'); closeAllOverlays();">Lista de precios</button><button class="menu-link" onclick="navigate('track'); closeAllOverlays();">Seguí tu pedido</button><button class="menu-link" onclick="navigate('contact'); closeAllOverlays();">Contacto</button></div></aside>
   <aside id="cartDrawer" class="drawer right"><div class="drawer-head"><strong class="serif" style="font-size:22px; color:var(--gold-light);">Tu carrito</strong><button onclick="closeAllOverlays()">×</button></div><div id="cartItems" class="drawer-body"></div><div id="cartFooter" class="drawer-foot"></div></aside>
   <div id="infoModal" class="modal"><h3 id="modalTitle">Información</h3><div id="modalBody"></div><button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="closeAllOverlays()">Cerrar</button></div>
   <div id="toast" class="toast"></div>
@@ -781,158 +858,193 @@
     syncStockFromSheet();
 
 
-    const OLFACTORY_QUESTIONS = [
-      {
-        title: '¿Con qué paisaje o clima asociás tu aroma ideal?',
-        options: [
-          { label: 'Mañana de playa y brisa fresca', sub: 'Limpieza, agua, sol', scores: { 'Cítrica': 2, 'Fougère': 1 } },
-          { label: 'Jardín en flor al atardecer', sub: 'Pétalos, suavidad, elegancia', scores: { 'Floral': 2, 'Cítrica': 1 } },
-          { label: 'Bosque húmedo y madera noble', sub: 'Cedro, vetiver, presencia', scores: { 'Amaderada': 2, 'Fougère': 1 } },
-          { label: 'Noche especiada con ámbar y café', sub: 'Calidez, vainilla, estela', scores: { 'Oriental': 2, 'Amaderada': 1 } }
-        ]
-      },
-      {
-        title: '¿Qué textura o sabor te recuerda más a tu perfume?',
-        options: [
-          { label: 'Cáscara de limón, mandarina o lima', sub: 'Chispeante y revitalizante', scores: { 'Cítrica': 2 } },
-          { label: 'Miel, caramelo, cacao o vainilla', sub: 'Goloso y envolvente', scores: { 'Oriental': 2, 'Floral': 1 } },
-          { label: 'Lavanda seca, romero y hierbas', sub: 'Clásico, aromático, pulcro', scores: { 'Fougère': 2, 'Amaderada': 1 } },
-          { label: 'Rosa, jazmín o talco fino', sub: 'Delicado y sofisticado', scores: { 'Floral': 2 } }
-        ]
-      },
-      {
-        title: '¿Qué prenda o material va mejor con tu estilo?',
-        options: [
-          { label: 'Camisa blanca de lino', sub: 'Natural, diario, sin pesadez', scores: { 'Cítrica': 1, 'Fougère': 2 } },
-          { label: 'Saco de cuero o abrigo oscuro', sub: 'Carácter, noche, impacto', scores: { 'Oriental': 2, 'Amaderada': 1 } },
-          { label: 'Traje o blazer estructurado', sub: 'Formal, sobrio, duradero', scores: { 'Amaderada': 2, 'Fougère': 1 } },
-          { label: 'Vestido o prenda satinada', sub: 'Luminoso, femenino, celebración', scores: { 'Floral': 2, 'Oriental': 1 } }
-        ]
-      },
-      {
-        title: '¿En qué momento del día querés destacar más?',
-        options: [
-          { label: 'Oficina, estudio y rutina diurna', sub: 'Prolijo y agradable cerca', scores: { 'Cítrica': 1, 'Fougère': 2, 'Floral': 1 } },
-          { label: 'Salidas, citas o eventos nocturnos', sub: 'Que deje huella al pasar', scores: { 'Oriental': 2, 'Amaderada': 1 } },
-          { label: 'Fin de semana al aire libre', sub: 'Descontracturado y vital', scores: { 'Cítrica': 2, 'Fougère': 1 } }
-        ]
-      },
-      {
-        title: '¿Para quién buscás la fragancia y con qué prioridad?',
-        options: [
-          { label: 'Para ella · Equilibrio floral o dulce', sub: 'Femenina', scores: { 'Floral': 1 }, gender: 'ella' },
-          { label: 'Para él · Frescura o madera con fuerza', sub: 'Masculina', scores: { 'Amaderada': 1 }, gender: 'el' },
-          { label: 'Unisex · Compartida y versátil', sub: 'Sin género fijo', scores: { 'Cítrica': 1, 'Oriental': 1 }, gender: 'unisex' }
-        ]
-      }
+    /* ===== Juego: ¿A qué olés? =====
+       Ejes: F = fuego (+) / calma (-), N = noche (+) / día (-), R = rebelde (+) / clásico (-), D = dulce (+) / seco (-) */
+    const G_ROUNDS = [
+      { q: 'Viernes, 22 h. Te escriben: «¿Salís?»', a: { t: 'Ya estoy en la puerta.', c: '#C8371B', v: { F: 2, N: 2 } }, b: { t: 'Ya estoy en pijama. Y feliz.', c: '#3B5F7D', v: { F: -2, N: -1, D: 1 } } },
+      { q: 'Fiesta. No conocés a nadie.', a: { t: 'En diez minutos los conozco a todos.', c: '#E59A1C', dark: 1, v: { F: 2, D: 1 } }, b: { t: 'Que vengan a mí.', c: '#1B2450', v: { F: -2, R: 1, D: -2 } } },
+      { q: 'Un solo mensaje para conquistar.', a: { t: '«Estoy abajo. Bajá.»', c: '#7A0F2B', v: { R: 2, F: 1, D: -1 } }, b: { t: '«Te guardé el último pedazo de torta.»', c: '#E3A0A0', dark: 1, v: { D: 3, R: -1 } } },
+      { q: 'Te regalan un pasaje. Sale ya.', a: { t: 'Una playa sin señal.', c: '#1C8C8C', v: { N: -3, F: -1, D: -1 } }, b: { t: 'Una ciudad que no duerme.', c: '#4B2A7B', v: { N: 3, F: 1 } } },
+      { q: '¿Qué te perdonan siempre?', a: { t: 'Llegar tarde.', c: '#D9541E', v: { R: 3, D: 1 } }, b: { t: 'Tener razón.', c: '#24523A', v: { R: -3, D: -1 } } },
+      { q: 'Tu ex te ve pasar. ¿Qué piensa?', a: { t: 'Uy. Qué error cometí.', c: '#B0124B', v: { F: 2, N: 1, D: -1 } }, b: { t: 'Qué bien se le ve.', c: '#D8C48A', dark: 1, v: { F: -2, N: -2, D: 1 } } },
+      { q: 'Noche importante. ¿Qué te ponés?', a: { t: 'Algo que nadie más se animaría a usar.', c: '#6A1B7A', v: { R: 3, F: 1 } }, b: { t: 'Lo\u00a0de\u00a0siempre. Impecable.', c: '#23282D', v: { R: -3 } } },
+      { q: 'Te abrazan. ¿Qué querés que pase?', a: { t: 'Que no me quieran soltar.', c: '#E0A33A', dark: 1, v: { D: 3, N: -1 } }, b: { t: 'Que me piensen toda la semana.', c: '#4A0A24', v: { D: -3, N: 1 } } }
     ];
-
-    const GAME_STATE = {
-      step: 0,
-      gender: null,
-      history: [],
-      scores: { 'Cítrica': 0, 'Floral': 0, 'Amaderada': 0, 'Oriental': 0, 'Fougère': 0 }
+    const G_TYPES = {
+      huracan: { n: 'Huracán', v: [1, 0.7, 1, -0.5], c: ['#D9431F', '#5A0F12'], l: 'Entrás y cambia el aire.', s: 'Convertir un martes en una anécdota.', w: 'Contestar «voy en camino» desde la ducha.' },
+      medianoche: { n: 'Medianoche', v: [-0.8, 1, 0.8, -0.9], c: ['#2B3A86', '#070A1C'], l: 'Hablás poco. Igual se habla de vos.', s: 'Dejar a todos con ganas de saber más.', w: 'Clavar el visto y dormir en paz.' },
+      sol: { n: 'Sol de Enero', v: [0.9, -0.8, 0.8, 0.8], c: ['#F7B32B', '#E0621C'], dark: 1, l: 'Donde estás, hace más calor.', s: 'Caer bien antes de decir hola.', w: 'Decirle que sí a tres planes el mismo día.' },
+      seda: { n: 'Seda', v: [-0.9, -0.8, -0.7, 0.9], c: ['#F0D3C8', '#D08F8C'], dark: 1, l: 'Suave. Y nadie te olvida.', s: 'Calmar una tormenta con un mate.', w: 'Decir «no pasa nada» cuando sí pasa.' },
+      corona: { n: 'Corona', v: [0.9, 0.5, -1, -0.7], c: ['#C99A1E', '#3F2A05'], l: 'No pedís permiso. Pedís la cuenta.', s: 'Que te hagan caso sin levantar la voz.', w: 'Tener razón. Y avisarlo.' },
+      mar: { n: 'Mar Abierto', v: [-0.7, -1, 0.9, -0.5], c: ['#1FA0A0', '#0A3447'], l: 'Nadie te ata. Todos te siguen.', s: 'Desconectarte sin dar explicaciones.', w: 'Responder los mensajes tres días después.' },
+      tentacion: { n: 'Tentación', v: [0.8, 0.9, 0, 0.9], c: ['#C9134F', '#3D0620'], l: 'Sos el postre que nadie dijo que quería.', s: 'Una sonrisa y ya ganaste la discusión.', w: 'Coquetear hasta con el delivery.' },
+      terciopelo: { n: 'Terciopelo', v: [-0.7, 0.8, -0.5, 0.9], c: ['#8A3A72', '#240B26'], l: 'De cerca, sos un peligro.', s: 'Hacer sentir única a cada persona.', w: 'Acordarte de todo lo que te dijeron.' },
+      brujula: { n: 'Brújula', v: [-0.3, -0.8, -1, -0.9], c: ['#3F7A56', '#0E2418'], l: 'Cuando todo se cae, te llaman a vos.', s: 'Tener un plan B. Y un plan C.', w: 'Doblar bien la ropa ajena.' }
     };
+    const G_SKIP = ['blue-seduction']; // no se recomienda en el juego: deja pérdida si se compra uno solo
+    const G_AX = ['F', 'N', 'R', 'D'];
+    const G = { step: 0, picks: [], who: 'todos', reto: null, type: null, list: [], blob: null, lock: false };
 
-    function resetGameScores() {
-      GAME_STATE.step = 0;
-      GAME_STATE.gender = null;
-      GAME_STATE.history = [];
-      GAME_STATE.scores = { 'Cítrica': 0, 'Floral': 0, 'Amaderada': 0, 'Oriental': 0, 'Fougère': 0 };
+    function gCos(a, b) { let x = 0, y = 0, z = 0; for (let i = 0; i < 4; i++) { x += a[i] * b[i]; y += a[i] * a[i]; z += b[i] * b[i]; } return x / (Math.sqrt(y * z) || 1); }
+    // Traduce la personalidad, el momento de uso, la familia y las notas de cada perfume a los mismos ejes que las respuestas
+    function gVector(p) {
+      const t = (p.traits || []).join(' ').toLowerCase(), o = String(p.occasion || '').toLowerCase();
+      const notes = `${p.topNotes} ${p.heartNotes} ${p.baseNotes}`.toLowerCase();
+      const hits = (re, s) => (s.match(re) || []).length;
+      let F = hits(/activ|alegr|ambicios|apasionad|atrevid|audaz|aventurer|brillante|carism|chispeant|competitiv|despiert|dinám|divertid|dominant|emprended|enérgic|espontáne|explosiv|expresiv|extrovert|festiv|fiester|fuerte|ganador|glamoros|intens|jugueton|llamativ|líder|protagonista|provocador|radiante|rocker|sociable|vital/g, t)
+        - hits(/delicad|discret|equilibrad|hogareñ|minimalist|reflexiv|refinad|relajad|reservad|sencill|sensible|seren|simple|sobri|soñador|suave|tiern|tranquil|reconfort|enigm|misterio/g, t);
+      let R = hits(/atrevid|audaz|aventurer|creativ|curios|exótic|libre|llamativ|misterio|enigm|modern|original|provocador|rebelde|rocker|viajer|explosiv|espontáne|contrastante|doble|despreocupad|descontract/g, t)
+        - hits(/caballero|clásic|confiable|distinguid|elegant|equilibrad|exigente|profesional|prolij|refinad|sobri|discret|trabajador|maduro|nostálg|protector|firme/g, t);
+      let D = hits(/afectuos|amable|amistos|cariños|cercan|coquet|cálid|dulce|feliz|golos|hogareñ|jugos|reconfort|romántic|sibarit|soñador|suave|tiern|jugueton|juvenil|generos/g, t)
+        - hits(/fuerte|directo|dominant|enigm|misterio|firme|fresc|limpi|sobri|reservad|profund|líder|competitiv|minimalist|natural/g, t)
+        + Math.min(2, 0.6 * hits(/caramelo|vainilla|miel|praliné|algodón de azúcar|chicle|crema|cacao|tonka|malvavisco|panna|frutos rojos|frambuesa/g, notes))
+        - Math.min(1.5, 0.5 * hits(/vetiver|cuero|oud|pimienta|cedro|incienso|salvia|romero/g, notes));
+      let N = 1.4 * hits(/noche|fiesta|boliche|recital|citas|gala/g, o) + 0.8 * hits(/invierno|frío|eventos|cenas/g, o) - 1.3 * hits(/día|verano|playa|calor|oficina|trabajo|reuniones/g, o) - 0.6 * hits(/primavera|todos los|informal/g, o);
+      const fam = { 'Cítrica': [0.3, -1, 0.2, -0.6], 'Floral': [0, -0.4, 0, 0.6], 'Oriental': [0.2, 0.9, 0, 0.7], 'Amaderada': [0, 0.2, -0.5, -0.8], 'Fougère': [0, -0.7, -0.2, -0.8] }[p.family] || [0, 0, 0, 0];
+      return [F + fam[0], N + fam[1], R + fam[2], D + fam[3]];
     }
+    function gRank(user, who) {
+      const all = PRODUCTS.filter(p => p.category !== 'Sets' && !G_SKIP.includes(p.id) && p.traits && !statusMeta(p.status).soldOut);
+      const vs = all.map(gVector), mean = [0, 0, 0, 0], sd = [0, 0, 0, 0];
+      vs.forEach(v => v.forEach((x, i) => { mean[i] += x / vs.length; }));
+      vs.forEach(v => v.forEach((x, i) => { sd[i] += (x - mean[i]) ** 2 / vs.length; }));
+      const list = all.map((p, i) => ({ p, s: gCos(user, vs[i].map((x, k) => (x - mean[k]) / (Math.sqrt(sd[k]) || 1))) }))
+        .filter(x => who === 'todos' || x.p.gender === who || x.p.gender === 'unisex');
+      // A igual afinidad, primero el que tiene precio; los del género elegido van apenas adelante de los unisex
+      const val = x => x.s + (x.p.price ? 0.03 : 0) + (x.p.gender === who ? 0.03 : 0);
+      return list.sort((a, b) => val(b) - val(a));
+    }
+    function gUser(picks) {
+      const sum = [0, 0, 0, 0], max = [0, 0, 0, 0];
+      G_ROUNDS.forEach((r, i) => G_AX.forEach((k, j) => { const a = r.a.v[k] || 0, b = r.b.v[k] || 0; sum[j] += (picks[i] ? b : a) - (a + b) / 2; max[j] += Math.abs(a - b) / 2; }));
+      return sum.map((x, j) => x / max[j]);
+    }
+    function gType(u) { return Object.keys(G_TYPES).map(k => [k, gCos(u, G_TYPES[k].v)]).sort((a, b) => b[1] - a[1])[0][0]; }
+    const gPct = s => Math.max(61, Math.min(99, Math.round(66 + 33 * s)));
 
-    function updateGameScoreBar() {
-      const el = document.getElementById('gameScoreBar');
-      if (!el) return;
-      const s = GAME_STATE.scores;
-      el.textContent = `Cítrica ${s['Cítrica']} · Floral ${s['Floral']} · Amaderada ${s['Amaderada']} · Oriental ${s['Oriental']} · Fougère ${s['Fougère']}`;
+    function gBottle(n) {
+      const h = 11.5;
+      const layers = G.picks.slice(0, n).map((x, i) => { const o = x ? G_ROUNDS[i].b : G_ROUNDS[i].a; return `<rect class="l" x="8" y="${146 - h * (i + 1)}" width="84" height="${h + 0.6}" fill="${o.c}"/>`; }).join('');
+      return `<svg viewBox="0 0 100 156" aria-hidden="true"><defs><clipPath id="gClip"><rect x="10" y="48" width="80" height="98" rx="13"/></clipPath></defs><rect x="33" y="4" width="34" height="27" rx="4" fill="#D4AF37"/><rect x="40" y="31" width="20" height="13" fill="#8C6C16"/><rect x="7" y="45" width="86" height="104" rx="16" fill="rgba(7,15,11,0.62)" stroke="#FFF8E8" stroke-width="3"/><g clip-path="url(#gClip)">${layers}</g><rect x="17" y="56" width="6" height="80" rx="3" fill="rgba(255,255,255,0.32)"/></svg>`;
     }
+    const gEl = () => document.getElementById('gameStage');
+    const gX = '<button class="g-x" onclick="gClose()" aria-label="Cerrar el juego">×</button>';
 
     function startGame() {
-      resetGameScores();
-      navigate('game');
-      renderOlfactoryQuestion();
+      closeAllOverlays();
+      Object.assign(G, { step: 0, picks: [], type: null, blob: null, lock: false });
+      gEl().classList.add('open'); document.documentElement.classList.add('g-lock');
+      const r = G.reto && G_TYPES[G.reto];
+      gEl().innerHTML = `${gX}<div class="g-intro"><div>
+        ${r ? `<div class="g-reto">Te retaron. A quien te mandó esto le salió ${r.n}.</div>` : ''}
+        <h2 class="g-serif">¿A qué olés?</h2>
+        <p>${r ? 'Ocho decisiones, sin pensar. Al final te digo quién sos, qué perfume te toca y cómo se llevan.' : 'Ocho decisiones, sin pensar. Al final te digo quién sos y qué perfume lo delata.'}</p>
+        <div class="g-who"><button onclick="gBegin('ella')">Para ella</button><button onclick="gBegin('el')">Para él</button><button onclick="gBegin('todos')">Todo vale</button></div>
+        <p class="g-hint">¿Es para regalar? Contestá como si fueras esa persona.</p></div></div>`;
+    }
+    function gBegin(who) { G.who = who; gRound(); }
+    function gClose() { clearTimeout(G.t); gEl().classList.remove('open'); gEl().innerHTML = ''; document.documentElement.classList.remove('g-lock'); }
+    function gBackStep() { if (G.lock) return; if (G.step === 0) return startGame(); G.step--; G.picks.pop(); gRound(); }
+
+    function gRound() {
+      clearTimeout(G.t); G.lock = false;
+      const r = G_ROUNDS[G.step];
+      const opt = (o, i) => `<button class="g-opt${o.dark ? ' dark' : ''}" style="background:${o.c}" onclick="gPick(${i}, this)"><span class="g-serif">${o.t}</span></button>`;
+      gEl().innerHTML = `${gX}<button class="g-back" onclick="gBackStep()" aria-label="Volver">←</button><div class="g-play">
+        <div class="g-top"><div class="g-dots" role="img" aria-label="Decisión ${G.step + 1} de ${G_ROUNDS.length}">${G_ROUNDS.map((_, i) => `<i class="${i <= G.step ? 'on' : ''}"></i>`).join('')}</div>
+          <h2 class="g-serif g-q">${r.q}</h2><div class="g-fuse"><i></i></div><div class="g-tease" id="gTease" aria-live="polite"></div></div>
+        <div class="g-duel">${opt(r.a, 0)}${opt(r.b, 1)}<div class="g-bottle">${gBottle(G.step)}</div></div></div>`;
+      const tease = ['Lo primero que se te vino. Dale.', '¿Tanto lo vas a pensar?', 'Tu respuesta era la otra.', 'El perfume se evapora…'];
+      G.t = setTimeout(() => { const t = document.getElementById('gTease'); if (t) t.textContent = tease[G.step % tease.length]; }, 7000);
+    }
+    function gPick(i, btn) {
+      if (G.lock) return; G.lock = true; clearTimeout(G.t);
+      G.picks[G.step] = i;
+      btn.classList.add('win'); btn.parentElement.classList.add('picked');
+      btn.parentElement.querySelector('.g-bottle').innerHTML = gBottle(G.step + 1);
+      if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
+      G.t = setTimeout(() => { G.step++; if (G.step < G_ROUNDS.length) gRound(); else gMix(); }, 430);
+    }
+    function gMix() {
+      gEl().innerHTML = `${gX}<div class="g-mix">${gBottle(G_ROUNDS.length)}<p class="g-serif">Agitando tus malas decisiones…</p></div>`;
+      const u = gUser(G.picks); G.type = gType(u); G.list = gRank(u, G.who);
+      gStory();
+      G.t = setTimeout(gResult, 1700);
     }
 
-    function pickGameOption(optIdx) {
-      const q = OLFACTORY_QUESTIONS[GAME_STATE.step];
-      const opt = q.options[optIdx];
-      if (!opt) return;
-      GAME_STATE.history.push({ scores: opt.scores, gender: opt.gender || null });
-      Object.keys(opt.scores || {}).forEach(fam => {
-        GAME_STATE.scores[fam] = (GAME_STATE.scores[fam] || 0) + opt.scores[fam];
-      });
-      if (opt.gender) GAME_STATE.gender = opt.gender;
-      GAME_STATE.step++;
-      if (GAME_STATE.step < OLFACTORY_QUESTIONS.length) {
-        renderOlfactoryQuestion();
-      } else {
-        renderOlfactoryResult();
+    function gResult() {
+      G.lock = false;
+      const t = G_TYPES[G.type], top = G.list[0], p = top.p, r = G.reto && G_TYPES[G.reto];
+      const stock = G.list.find(x => x.p.id !== p.id && statusMeta(x.p.status).label === 'En stock' && x.s > 0);
+      const others = G.list.slice(1).filter(x => x !== stock).slice(0, stock ? 2 : 3);
+      const mini = (x, tag) => `<button class="g-mini" onclick="gOpen('${x.p.id}')"><img src="${x.p.image}" alt="" loading="lazy"><div><strong>${x.p.name}</strong><em>${tag || x.p.traits.join(', ').toLowerCase()}</em></div><b>${x.p.price ? fmt(x.p.price) : 'Consultar'}</b></button>`;
+      let duo = '';
+      if (r) {
+        const c = gCos(t.v, r.v);
+        const txt = G.reto === G.type ? `Los dos son ${t.n}. Uno de ustedes va a tener que ceder. Suerte.` : c > 0.35 ? `Con ${r.n}: se potencian. Avisen antes de salir juntos.` : c > -0.35 ? `Con ${r.n}: hay química. Nadie sabe bien por qué, pero hay.` : `Con ${r.n}: polos opuestos. De los que se terminan buscando.`;
+        duo = `<div class="g-duo">${txt}</div>`;
       }
+      gEl().innerHTML = `${gX}<div class="g-res" style="background:linear-gradient(170deg, ${t.c[0]} 0%, ${t.c[1]} 78%) fixed; color:${t.dark ? '#24130A' : '#FFF8E8'}"><div class="g-res-in">
+        <div class="g-pre">Sos</div><h2 class="g-serif" tabindex="-1" id="gName">${t.n}</h2>
+        <div class="g-serif g-line">${t.l}</div>
+        <div class="g-facts"><div><b>Tu superpoder</b>${t.s}</div><div><b>Tu debilidad</b>${t.w}</div></div>${duo}
+        <div class="g-card"><div class="g-card-img"><img src="${p.image}" alt="${p.name}"><span class="g-pct">${gPct(top.s)} % vos</span></div>
+          <div class="g-card-b"><h3 class="g-serif">${p.name}</h3><div class="g-sub">${p.brand} · ${p.traits.join(', ').toLowerCase()}</div>
+            <p>${p.audience}</p><div class="g-buy">${p.price ? fmt(p.price) : 'Consultar precio'}<small>${statusMeta(p.status).label}</small></div>
+            <div class="g-btns">${p.price ? `<button class="g-b k" onclick="addToCart('${p.id}')">Lo quiero</button>` : `<button class="g-b k" onclick="openWhatsAppText('Hola, jugué a ¿A qué olés? y me tocó ${p.name.replace(/'/g, "\\'")}. ¿Qué precio tiene?')">Preguntar el precio</button>`}
+            <button class="g-b o" onclick="gOpen('${p.id}')">Ver sus notas</button></div></div></div>
+        <div class="g-share"><h3 class="g-serif">¿Y tus amigos, a qué huelen?</h3><div class="g-btns"><button class="g-b c" onclick="gReto()">Retar a alguien por WhatsApp</button><button class="g-b o" onclick="gShareImg()">Imagen para mi historia</button></div></div>
+        <div class="g-more"><h3 class="g-serif">También te delatan</h3>${stock ? mini(stock, 'En stock, te lo llevás ya') : ''}${others.map(x => mini(x)).join('')}</div>
+        <div class="g-foot"><button class="g-b o" onclick="startGame()">Jugar otra vez</button><button class="g-b o" onclick="gClose(); navigate('shop')">Ver todos los perfumes</button></div>
+      </div></div>`;
+      document.getElementById('gName').focus({ preventScroll: true });
+    }
+    function gOpen(id) { gClose(); openProduct(id); }
+    const gLink = k => `${location.origin}${location.pathname}?juego${k ? '=' + k : ''}`;
+    function gReto() {
+      const t = G_TYPES[G.type];
+      window.open('https://wa.me/?text=' + encodeURIComponent(`Me salió *${t.n}* en ¿A qué olés?\n«${t.l}»\n\n¿Y vos a qué olés? Te reto:\n${gLink(G.type)}`), '_blank');
     }
 
-    function gameGoBack() {
-      if (GAME_STATE.step <= 0) return;
-      const last = GAME_STATE.history.pop();
-      if (last) {
-        Object.keys(last.scores || {}).forEach(fam => {
-          GAME_STATE.scores[fam] = Math.max(0, (GAME_STATE.scores[fam] || 0) - last.scores[fam]);
-        });
+    // Imagen vertical (1080 x 1920) para historias
+    async function gStory() {
+      G.blob = null;
+      try {
+        const t = G_TYPES[G.type], p = G.list[0].p, W = 1080, H = 1920;
+        await Promise.all(['700 200px "Cormorant Garamond"', '700 40px Inter', '500 40px Inter'].map(f => document.fonts.load(f))).catch(() => {});
+        const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+        const bg = x.createLinearGradient(0, 0, 300, H); bg.addColorStop(0, t.c[0]); bg.addColorStop(0.85, t.c[1]); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+        const ink = t.dark ? '#24130A' : '#FFF8E8', serif = '"Cormorant Garamond", serif';
+        const wrap = (txt, font, y, lh, max) => { x.font = font; let line = ''; txt.split(' ').forEach(w => { if (x.measureText(line + w).width > max && line) { x.fillText(line.trim(), 80, y); y += lh; line = ''; } line += w + ' '; }); x.fillText(line.trim(), 80, y); return y + lh; };
+        x.fillStyle = ink; x.textBaseline = 'alphabetic';
+        x.font = '500 44px Inter, sans-serif'; x.fillText('¿A qué olés? Me salió', 80, 270);
+        let size = 250; do { size -= 6; x.font = `700 ${size}px ${serif}`; } while (x.measureText(t.n).width > W - 160);
+        x.fillText(t.n, 72, 290 + size * 0.8);
+        let y = wrap(t.l, `700 76px ${serif}`, 290 + size * 0.8 + 118, 80, W - 160);
+        const cy = Math.max(y - 10, 740), ch = 1500 - cy;
+        x.fillStyle = '#FFFFFF'; x.beginPath(); if (x.roundRect) x.roundRect(80, cy, W - 160, ch, 40); else x.rect(80, cy, W - 160, ch); x.fill();
+        const im = new Image(); im.src = p.image; await im.decode();
+        const k = Math.min((W - 280) / im.width, (ch - 190) / im.height); x.drawImage(im, W / 2 - im.width * k / 2, cy + 40 + (ch - 190 - im.height * k) / 2, im.width * k, im.height * k);
+        x.fillStyle = '#1B1410'; x.textAlign = 'center'; let ns = 66; do { ns -= 2; x.font = `700 ${ns}px ${serif}`; } while (x.measureText(p.name).width > W - 240);
+        x.fillText(p.name, W / 2, cy + ch - 80); x.font = '500 32px Inter, sans-serif'; x.fillText(`${gPct(G.list[0].s)} % yo`, W / 2, cy + ch - 34);
+        x.textAlign = 'left'; x.fillStyle = ink; x.font = `700 84px ${serif}`; x.fillText('¿Y vos a qué olés?', 80, 1610);
+        x.font = '700 38px Inter, sans-serif'; x.fillText('EM Perfumería · Salto', 80, 1670);
+        x.font = '500 34px Inter, sans-serif'; x.fillText((location.host + location.pathname).replace(/\/(index\.html)?$/, ''), 80, 1718);
+        G.blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.92));
+      } catch (e) { G.blob = null; }
+    }
+    async function gShareImg() {
+      if (!G.blob) await gStory();
+      if (!G.blob) return showToast('No pude armar la imagen. Probá otra vez.');
+      const file = new File([G.blob], `a-que-oles-${G.type}.jpg`, { type: 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
       }
-      GAME_STATE.step--;
-      renderOlfactoryQuestion();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(G.blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showToast('Imagen guardada. Subila a tu historia.');
     }
-
-    function renderOlfactoryQuestion() {
-      const ind = document.getElementById('gameStepIndicator');
-      const qEl = document.getElementById('gameQuestion');
-      const actEl = document.getElementById('gameActions');
-      const q = OLFACTORY_QUESTIONS[GAME_STATE.step];
-      ind.textContent = `Pregunta ${GAME_STATE.step + 1} de ${OLFACTORY_QUESTIONS.length} · Asociación olfativa`;
-      updateGameScoreBar();
-      qEl.innerHTML = `<h3 style="font-size:26px; margin-bottom:6px;">${q.title}</h3>
-        <div class="game-options">
-          ${q.options.map((o, idx) => `<button class="game-opt" onclick="pickGameOption(${idx})"><strong>${o.label}</strong><span>${o.sub}</span></button>`).join('')}
-        </div>`;
-      actEl.innerHTML = GAME_STATE.step > 0
-        ? `<button class="btn btn-ghost btn-sm" onclick="gameGoBack()">← Pregunta anterior</button>`
-        : `<button class="btn btn-ghost btn-sm" onclick="startGame()">Reiniciar</button>`;
-    }
-
-    function renderOlfactoryResult() {
-      const ind = document.getElementById('gameStepIndicator');
-      const qEl = document.getElementById('gameQuestion');
-      const actEl = document.getElementById('gameActions');
-      ind.textContent = 'Tu perfil olfativo detectado';
-      updateGameScoreBar();
-
-      const ranked = Object.entries(GAME_STATE.scores).sort((a, b) => b[1] - a[1]);
-      const topFamily = ranked[0][0];
-      const secondFamily = ranked[1] && ranked[1][1] > 0 ? ranked[1][0] : null;
-
-      let pool = PRODUCTS.filter(p => {
-        const s = String(p.status || '').toLowerCase();
-        if (s === 'agotado') return false;
-        if (GAME_STATE.gender === 'ella' && p.gender === 'el') return false;
-        if (GAME_STATE.gender === 'el' && p.gender === 'ella') return false;
-        if (GAME_STATE.gender === 'unisex' && p.gender !== 'unisex') return false;
-        return true;
-      });
-
-      pool.sort((a, b) => {
-        const scoreA = (a.family === topFamily ? 3 : 0) + (secondFamily && a.family === secondFamily ? 1 : 0) + (String(a.status).toLowerCase() === 'disponible' ? 2 : 0);
-        const scoreB = (b.family === topFamily ? 3 : 0) + (secondFamily && b.family === secondFamily ? 1 : 0) + (String(b.status).toLowerCase() === 'disponible' ? 2 : 0);
-        return scoreB - scoreA;
-      });
-
-      const picks = pool.slice(0, 3);
-      const famDesc = secondFamily ? `Familia principal: <strong>${topFamily}</strong> (con matiz <strong>${secondFamily}</strong>)` : `Familia principal: <strong>${topFamily}</strong>`;
-
-      qEl.innerHTML = `<p style="color:var(--text-muted); margin-bottom:10px;">${famDesc}.</p>
-        <h3 style="font-size:28px; margin-bottom:12px;">Fragancias que calzan con tus respuestas</h3>
-        <div class="product-grid">${picks.map(cardHTML).join('')}</div>`;
-      actEl.innerHTML = `<button class="btn btn-primary btn-sm" onclick="startGame()">Jugar de nuevo</button><button class="btn btn-outline btn-sm" onclick="navigate('shop')">Ver todo el catálogo</button>`;
-    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && gEl().classList.contains('open')) gClose(); });
+    (function () { const q = new URLSearchParams(location.search); if (q.has('juego')) { G.reto = G_TYPES[q.get('juego')] ? q.get('juego') : null; startGame(); } })();
 
   </script>
 </body>
