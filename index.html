@@ -856,6 +856,24 @@
     }
     applyInstagramLink();
     syncStockFromSheet();
+    // Contador de visitas privado: solo avisa a la hoja de cálculo, no muestra nada en la página.
+    // Entrar una vez con ?soyyo al final de la dirección hace que ese aparato no se cuente.
+    (function contarVisita() {
+      try {
+        if (new URLSearchParams(location.search).has('soyyo')) {
+          localStorage.setItem('em_no_contar', '1');
+          showToast('Listo: este aparato no se cuenta como visita');
+        }
+        if (localStorage.getItem('em_no_contar') || navigator.webdriver) return;
+        if (!location.hostname.endsWith('github.io') || !EM_CONFIG.appsScriptUrl) return;
+        if (sessionStorage.getItem('em_visita')) return;
+        sessionStorage.setItem('em_visita', '1');
+        const hoy = new Date().toLocaleDateString('en-CA');
+        const nueva = localStorage.getItem('em_visita_dia') !== hoy ? 1 : 0;
+        localStorage.setItem('em_visita_dia', hoy);
+        fetch(EM_CONFIG.appsScriptUrl + '?action=visita&nueva=' + nueva, { mode: 'no-cors', keepalive: true }).catch(() => {});
+      } catch (e) {}
+    })();
 
 
     /* ===== Juego: ¿A qué olés? =====
